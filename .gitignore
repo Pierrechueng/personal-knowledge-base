@@ -1,0 +1,24 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# 本机私有来源与完整版，不进入公开仓库
+local.html
+data/knowledge.local.json
+data/covers.local.json
+
+# GitHub Pages 部署产物
+_site/
+
+# 本地备份
+*~
+*.bak
+*.backup
+*.old
+*.orig
+backups/
+
+# 现有测试与设计临时目录
+.test-output/
+.hallmark/
+.taste-skill/

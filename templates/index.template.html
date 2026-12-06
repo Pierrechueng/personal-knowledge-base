@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-ground="sage" data-buttons="tonal" data-motion data-source-mode="{{source_mode}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="可搜索、可追溯的个人知识库，整理投资研究、儿童教育、视频创作、视觉设计、旅行和技术工具。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="个人知识库：项目、研究与方法">
+  <meta property="og:description" content="搜索 20 条真实记录，按六个主题浏览项目、研究与作品。">
+  <meta property="og:url" content="{{public_url}}">
+  <meta property="og:image" content="{{share_url}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{public_url}}">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>个人知识库：搜索项目、研究与方法</title>
+  <link rel="stylesheet" href="assets/system.css">
+  <link rel="stylesheet" href="assets/ui/cards.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="assets/layout/layout.css">
+  <link rel="stylesheet" href="assets/ui/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js','m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script src="assets/backgrounds/backgrounds.js"></script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js">
+  <link rel="modulepreload" href="assets/moments/lib.js">
+  <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+  <script type="module" src="assets/system.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/layout/layout.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<!-- type: software; deal: centred UI hero, client warm-paper/forest palette, Geist, sage ground,
+     nav-mega, footer-columns, close-word, dark-band, tonal buttons, wordmark.
+     effect: grain-gradient in Maintain; moment: word-highlight in Statement; no big scene. -->
+<header class="nav">
+  <a class="skip-link" href="#top">跳到主要内容 / Skip to content</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top">个人知识库</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item">
+        <a class="nav__link" href="#library">浏览 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">知识</p>
+              <a href="#library">知识目录<span>搜索全部 20 条记录</span></a>
+              <a href="#topics">六个主题<span>按资料类型找到入口</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">项目</p>
+              <a href="#works">项目与成片<span>查看真实作品和界面</span></a>
+              <a href="#maintain">维护流程<span>让其他模型接着添加</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#entry-ACE-PROJECT">
+              <div class="panel"><img class="frame__img" src="assets/projects/ace-home.webp" alt="Ace 学习乐园访客首页"></div>
+              <span class="t-card">Ace 学习乐园</span>
+              <span class="t-small muted">数学、语文与英语练习</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#works">作品</a></div>
+      <div class="nav__item"><a class="nav__link" href="#maintain">维护</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="#library">搜索知识</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="打开菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-title">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <p class="hero-notice">{{entry_count}} 条记录 · {{category_count}} 个主题 · 更新至 {{updated}}</p>
+        <h1 id="hero-title">个人知识库</h1>
+        <p class="hero__lead">搜索项目、研究、视频和方法。每条记录都保留日期、事实边界与来源说明。</p>
+        <form class="hero-search" id="hero-search-form" role="search">
+          <label for="hero-search-input">搜索知识</label>
+          <div class="hero-search__controls">
+            <input id="hero-search-input" type="search" autocomplete="off" placeholder="输入 Ace、视频或投资">
+            <button class="btn btn--primary" type="submit">搜索知识</button>
+          </div>
+          <p class="sr-only" id="hero-search-status" role="status"></p>
+        </form>
+      </div>
+      <div class="hero__window app-frame d-win" data-ui="" data-visual aria-label="知识库精选记录窗口">
+        <div class="app-frame__bar d-win__bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>知识目录</strong><span>已核对资料</span></div>
+        <div class="app-frame__body d-win__body">
+          <div class="app-frame__side" aria-hidden="true"><span>全部记录</span><span>投资研究</span><span>儿童教育</span><span>视频创作</span><span>视觉与设计</span><span>技术工具</span></div>
+          <div class="app-frame__main">
+            <div class="app-frame__heading"><span>精选记录</span><span>{{entry_count}} 条</span></div>
+            {{hero_entries}}
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section library-section" id="library" style="--h:2;--hm:2" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="library-title">知识目录</h2>
+        <p>按主题查找，或直接搜索具体项目。共 {{entry_count}} 条真实记录。</p>
+      </div>
+      <div class="catalog-tools" aria-label="目录工具">
+        <div class="catalog-field">
+          <label for="catalog-search-input">搜索目录</label>
+          <input id="catalog-search-input" type="search" autocomplete="off" placeholder="输入标题、事实或标签">
+        </div>
+        <label class="sort-control">排序
+          <select id="sort-select"><option value="date">按记录日期</option><option value="title">按标题</option></select>
+        </label>
+        <button class="btn btn--secondary" id="clear-filters" type="button" hidden>清除筛选</button>
+      </div>
+      <div class="category-filters" role="group" aria-label="按主题筛选">
+        <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">全部 <span>{{entry_count}}</span></button>
+        {{category_filters}}
+      </div>
+      <div class="results-line"><p id="results-count" role="status" aria-live="polite">显示全部 {{entry_count}} 条记录</p><span id="page-status"></span></div>
+      <noscript><p class="noscript-note">当前展示完整静态目录。启用 JavaScript 后可使用搜索、筛选和分页。</p></noscript>
+      <div class="entry-grid" id="entry-grid" data-ui="">{{entry_cards}}</div>
+      <div class="empty-state" id="empty-state" hidden><h3>没有匹配的记录</h3><p>换一个关键词，或清除主题筛选后再试。</p><button class="btn btn--secondary" type="button" data-clear-filters>清除筛选</button></div>
+      <nav class="pagination" id="pagination" aria-label="知识目录分页" hidden>
+        <button class="btn btn--secondary" id="previous-page" type="button">上一页</button>
+        <div id="page-buttons" class="page-buttons"></div>
+        <button class="btn btn--secondary" id="next-page" type="button">下一页</button>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section topics-section ground-surface" id="topics" style="--hm:2" aria-labelledby="topics-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="topics-title">六个主题，共用一个索引</h2><p>从研究资料到可运行项目，每种内容都保留自己的边界。</p></div>
+      <div class="grid grid--top fill topics-grid">
+        <div class="topic-list span-6">{{topic_rows}}</div>
+        <figure class="frame frame--photo topic-visual span-6"><img class="frame__img" src="assets/projects/ace-home.webp" alt="Ace 学习乐园的口算练习与课外发现首页" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section works-section" id="works" style="--hm:2" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="works-title">项目与成片</h2><p>打开记录，查看制作方式、规格和来源说明。所有画面均来自已核对的项目文件。</p></div>
+      <div class="featured-grid fill">{{featured_entries}}</div>
+    </div>
+  </section>
+
+  <section class="section statement-section" id="statement" data-moment="word-highlight" aria-labelledby="statement-title">
+    <div class="wrap"><h2 class="mo-wh__text" id="statement-title">先保留<strong>来源</strong>，再保存结论；让每一条记录，都能回答它从哪里来。</h2></div>
+  </section>
+
+  <section class="section maintain-section ground-surface" id="maintain" style="--hm:2" aria-labelledby="maintain-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="maintain-title">任何模型都能接着添加</h2><p>先核对来源，再添加结构化数据，最后重新生成网页。</p></div>
+      <div class="grid grid--top fill maintain-grid">
+        <div class="maintain-steps span-5">
+          <ol>
+            <li><span>01</span><div><h3>核对原始材料</h3><p>确认内容真实、适合公开，并保留记录日期。</p></div></li>
+            <li><span>02</span><div><h3>添加一条数据</h3><p>编辑公开 JSON；私人路径只放进本地覆盖文件。</p></div></li>
+            <li><span>03</span><div><h3>生成并检查</h3><p>运行构建与浏览器测试，再提交到 GitHub。</p></div></li>
+          </ol>
+          <a class="btn btn--primary" href="{{repository}}/edit/main/data/knowledge.json" target="_blank" rel="noopener">添加新知识</a>
+        </div>
+        <div class="maintain-visual panel span-7" data-visual data-fx="grain-gradient" data-fx-seed="12">
+          <div class="stage stage--fade-b"><div class="at-rise code-window">
+            <div class="code-window__bar"><span>data/knowledge.json</span><span>JSON</span></div>
+            <pre><code>{
+  "title": "一条新知识",
+  "date": "YYYY-MM-DD",
+  "sources": [{
+    "label": "公开来源",
+    "url": "https://..."
+  }]
+}</code></pre>
+            <div class="code-window__command"><span>$</span> python3 scripts/build.py</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark footer--columns ground-inverse" id="contact" style="--hm:1" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split"><div><h2 id="close-title">搜索知识</h2><p class="t-lead">从一个关键词，回到过去的作品与方法。</p></div><a class="btn btn--primary" href="#library">搜索知识<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      <p class="close__word" aria-hidden="true">个人知识库</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4"><a class="nav__logo" href="#top">个人知识库</a><p class="footer__lede">静态网页、公开数据、本地私有来源。</p></div>
+        <div class="span-2 start-7 footer__col"><h3>浏览</h3><ul><li><a href="#library">知识目录</a></li><li><a href="#works">项目与成片</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>维护</h3><ul><li><a href="{{repository}}/blob/main/README.md" target="_blank" rel="noopener">使用说明</a></li><li><a href="{{repository}}/blob/main/AGENTS.md" target="_blank" rel="noopener">模型规则</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>代码</h3><ul><li><a href="{{repository}}" target="_blank" rel="noopener">GitHub 仓库</a></li><li><a href="{{repository}}/blob/main/data/knowledge.json" target="_blank" rel="noopener">知识数据</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>© 2026 Pierre · {{source_scope_text}}</span><span class="credits">封面与界面截图来自本库记录的个人项目；未使用第三方照片。</span></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+# 公开脱敏版验收记录
+
+验收日期：2026-12-06。范围包括公开静态站点、本机覆盖层、浏览器交互、公开部署产物与首次 Git 历史；原始项目不修改。
+
+## 数据与构建
+
+- `python3 scripts/build.py --check-local`：通过。
+- 20 条记录、6 个分类；条目编号唯一，关联编号有效。
+- 公开数据只有 `ACE-OFFLINE` 的 2 个 HTTPS 来源；其余 19 条使用空 `sources` 加 `sourceNote`。
+- 本机覆盖层含 38 个原始路径，严格存在性检查通过；只合并进被忽略的 `local.html`。
+- 公开 `index.html` 不含 `/Users/` 或 `file:///`。
+- 三个精选条目都有真实用户项目封面：自动视频流水线、主题出片、Ace 视频介绍。
+- `node --check app.js`：通过。
+
+## 浏览器自动化
+
+`scripts/test_browser.mjs` 在 HTTP 环境测试完整本地版，并单独检查公开版与直接 `file://` 打开，46 项断言全部通过：
+
+- 20 条静态记录、3 个精选项目、桌面每页 6 条、手机每页 2 条。
+- 搜索同步、分类与关键词组合、空结果恢复、日期／标题排序、四页分页。
+- 精选与跨分类关联跳转能解除冲突筛选、显示目标并移动焦点。
+- 主题入口、`/` 聚焦、`Escape` 清除、详情与来源点击事件隔离。
+- 减少动态效果偏好禁用 JavaScript 平滑滚动。
+- 所有封面加载；本地完整版的记录都有来源链接。
+- 1440、1024、768、390、320 像素无横向溢出；1280×800 首屏搜索可见。
+- 禁用 JavaScript 后 20 条记录全部可读。
+- 公开页 20 条记录完整、无私有路径、只暴露 2 个 HTTPS 来源。
+- 直接双击文件仍保留基础搜索；完整模块与动态效果以 HTTP／Pages 为准。
+- HTTP 测试无浏览器 JavaScript 错误、无外部网络请求。
+
+## 响应式与设计
+
+- 公开最终截图：`.test-output/final-desktop.png`（1440×7200）和 `.test-output/final-phone.png`（390×9366）。
+- 分屏图：`.test-output/final-desktop-tiles/` 与 `.test-output/final-phone-tiles/`。
+- `share.jpg` 从公开首屏生成，1200×630，不含私有信息。
+- design-taste consistency `--quick --widths 1440,390`：**0 FAIL，10 WARN**；1280、1152、1024、896、768 首屏为 0 FAIL／0 WARN，320×640 全页走查为 0 FAIL。
+- 最终 `gate.mjs --test`：**PASS**，无开放 FAIL，9 条非阻断警告。
+- 一条 `hero-lines` waiver：中文品牌标题只有六个字，检查器按 36 个拉丁字符填充才得到三行；实际在 1440、390、320 宽度均为两行以内且无裁切。
+- `copy-lint.mjs index.html --kind software`：0 FAIL，1 条 WARN；内容是六个分类的真实记录数量，不是虚构指标。
+- 中文标题被英文文案规则计为“0 words”、数字页码不是英文动词、deal 允许导航与首屏重复主操作，这些只作为有理由的警告记录，不通过改坏中文文案来迎合工具。
+- `word-highlight` 是 deal 指定的文字 moment；工具对它的 `scroll-reveal` 提示属于该组件预期行为，减少动态效果模式显示完成态。
+
+## 视觉复核边界
+
+最终桌面、手机和分享图均已生成。当前文本模型不能读取图片；尝试的三条图像子任务路线都在实际审阅前终止，因此没有声称“独立人工看图通过”。截图保留供用户直接审阅，客观验收使用浏览器几何、溢出、裁切、对比度、交互和资源加载检查。
+
+## 公开部署产物
+
+- `python3 scripts/prepare_deploy.py` 生成 `_site`，只复制明确公开文件、公开 JSON 和 `assets/`。
+- 真实 `_site` 共 41 个公开文件，隐私检查通过；未部署 kit 的演示页和检查脚本。
+- `local.html`、`data/knowledge.local.json`、`data/covers.local.json`、`_site/`、测试与设计临时目录均被 `.gitignore` 排除。
+- 封面重建脚本只读取被忽略的本机映射；公开脚本、说明和素材记录不含原始绝对路径。
+- 私钥、GitHub 令牌、AWS key、常见会话凭据模式扫描无匹配。
+- GitHub Actions 使用 Python 标准库构建并部署 `_site`，无需 npm。
+
+## Git 与线上结果
+
+首次暂存前检查所有候选文件，确保本机用户目录前缀和本地文件 URL 不进入首次提交；Git 历史只有这次脱敏后的初始提交。仓库创建、推送、Actions 与 Pages 的最终结果在发布后补充。
+
+## 未伪装成已完成的检查
+
+- 来源文件通过存在性校验，没有逐一启动 38 个本地链接；浏览器是否允许 `file://` 新标签打开取决于用户设置。
+- 原始视频的 QC 结论来自各项目已有记录，本次没有重新渲染或逐帧审片。
+- 机票原页面含私人行程，因此没有制作公开截图；高达壁纸授权未确认，没有复制进公开资源。
+
+## 可选重跑方式
+
+普通使用和部署不需要 Puppeteer。若重跑浏览器测试，在本机提供模块和 Chromium 路径：
+
+```bash
+PUPPETEER_MODULE=/path/to/puppeteer-core.js \
+CHROME_PATH=/path/to/chrome \
+node scripts/test_browser.mjs
+```
