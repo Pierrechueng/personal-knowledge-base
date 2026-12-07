@@ -55,7 +55,12 @@
 
 ## Git 与线上结果
 
-首次暂存前检查所有候选文件，确保本机用户目录前缀和本地文件 URL 不进入首次提交；Git 历史只有这次脱敏后的初始提交。仓库创建、推送、Actions 与 Pages 的最终结果在发布后补充。
+- 公开仓库：<https://github.com/Pierrechueng/personal-knowledge-base>。
+- 公开站点：<https://pierrechueng.github.io/personal-knowledge-base/>。
+- 首次提交 `b0658b2`：53 个文件，无本机用户目录前缀、本地文件 URL、私有覆盖文件或凭据模式命中。
+- 首次 GitHub Actions 运行 `47833893292`：成功；Pages 配置为 `build_type=workflow`。
+- 线上首页、`app.js`、`styles.css`、公开 JSON、分享图和精选封面均返回 HTTP 200。
+- 线上 `index.html` 与本地构建 SHA-256 完全一致，线上 HTML 再次确认没有私有路径。
 
 ## 未伪装成已完成的检查
 
