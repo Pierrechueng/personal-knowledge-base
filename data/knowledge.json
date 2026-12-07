@@ -4,7 +4,7 @@
     "title": "个人知识库",
     "shortTitle": "知识库",
     "description": "把散落的项目、研究与媒体整理成可搜索、可追溯的个人记录。",
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "owner": "Pierre",
     "repository": "https://github.com/Pierrechueng/personal-knowledge-base",
     "url": "https://pierrechueng.github.io/personal-knowledge-base/"
@@ -67,12 +67,16 @@
       "kind": "项目主页",
       "date": "2026-12-04",
       "status": "持续更新",
-      "summary": "面向一、二年级的学习网站，覆盖数学、语文、英语，并按年级隔离练习进度与成绩。",
-      "facts": ["包含错题本、慢题复习、限时挑战和统计。", "支持账号、排行榜及本地离线版本。"],
+      "summary": "面向一、二年级的学习网站，覆盖数学、语文、英语；公开入口可直接体验无需账号的离线练习。",
+      "facts": ["包含错题本、慢题复习、限时挑战和统计。", "完整项目支持账号、排行榜及本地离线版本。", "公开入口是离线版，不包含完整项目的在线账号和排行榜服务。"],
       "tags": ["Ace", "学习网站", "一二年级"],
-      "cover": "assets/covers/ace-video.webp",
-      "sources": [],
-      "sourceNote": "原始资料保存在个人电脑，本机路径未公开。",
+      "cover": "assets/projects/ace-offline-home.webp",
+      "coverAlt": "Ace 学习乐园公开离线版首页，提供数学、语文和英语练习。",
+      "featured": true,
+      "sources": [
+        { "label": "打开网站", "url": "https://pierrechueng.github.io/ace-offline/" },
+        { "label": "查看源码", "url": "https://github.com/Pierrechueng/ace-offline" }
+      ],
       "related": ["ACE-OFFLINE", "ACE-YUWEN", "VID-20261204-ACE"]
     },
     {
@@ -82,12 +86,32 @@
       "kind": "功能记录",
       "date": "2026-12-04",
       "status": "可复用",
-      "summary": "离线版将题库、练习、错题和多个小游戏打包为浏览器可打开的页面，无需账号或网络。",
-      "facts": ["小游戏成绩与做题成绩分开保存。", "芽芽守护者包含三科练习、关卡和难度设置。"],
+      "summary": "离线版将题库、练习、错题和多个小游戏打包为浏览器可打开的页面，无需账号或网络，可直接体验。",
+      "facts": ["公开页面覆盖一年级和二年级的数学、语文、英语练习。", "小游戏成绩与做题成绩分开保存。", "芽芽守护者包含三科练习、关卡和难度设置。"],
       "tags": ["离线版", "学习游戏", "错题本"],
+      "cover": "assets/projects/ace-offline-home.webp",
+      "coverAlt": "Ace 学习乐园公开离线版首页，可在访客状态下直接练习。",
       "sources": [
-        { "label": "打开公开离线版", "url": "https://pierrechueng.github.io/ace-offline/" },
-        { "label": "查看公开源代码", "url": "https://github.com/Pierrechueng/ace-offline" }
+        { "label": "打开网站", "url": "https://pierrechueng.github.io/ace-offline/" },
+        { "label": "查看源码", "url": "https://github.com/Pierrechueng/ace-offline" }
+      ],
+      "related": ["ACE-PROJECT"]
+    },
+    {
+      "id": "GAME-MAZE-HUNT",
+      "title": "黄色迷宫寻门",
+      "category": "ace",
+      "kind": "公开小游戏",
+      "date": "2026-12-05",
+      "status": "公开在线",
+      "summary": "单文件网页小游戏，提供 5 层越来越大的黄色迷宫，适合在手机或桌面直接游玩。",
+      "facts": ["纯 HTML、CSS 和 JavaScript，无外部依赖。", "支持方向键、WASD 和屏幕方向按钮。", "踩到地刺会重开本层，找齐入口后进入下一层。"],
+      "tags": ["迷宫", "儿童游戏", "单文件"],
+      "cover": "assets/projects/maze-hunt.webp",
+      "coverAlt": "黄色迷宫寻门第 1 层游戏画面，包含黄色迷宫、蓝色入口和计时信息。",
+      "sources": [
+        { "label": "打开网站", "url": "https://pierrechueng.github.io/maze-hunt/" },
+        { "label": "查看源码", "url": "https://github.com/Pierrechueng/maze-hunt" }
       ],
       "related": ["ACE-PROJECT"]
     },
@@ -206,7 +230,6 @@
       "facts": ["约 37.1 秒，1080×1920，30fps。", "成片、封面、字幕、来源和 QC 记录均已保留。"],
       "tags": ["Ace", "产品介绍", "学习视频"],
       "cover": "assets/covers/ace-video.webp",
-      "featured": true,
       "sources": [],
       "sourceNote": "原始资料保存在个人电脑，本机路径未公开。",
       "related": ["ACE-PROJECT", "VID-PIPELINE"]

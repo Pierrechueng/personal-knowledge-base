@@ -157,6 +157,27 @@ def source_href(source: dict) -> str:
     return "file://" + quote(source["path"], safe="/:")
 
 
+def render_public_actions(entry: dict, class_name: str = "entry-actions") -> str:
+    sources = [source for source in entry["sources"] if source.get("url")]
+    if not sources:
+        return ""
+    links = []
+    for index, source in enumerate(sources):
+        style = "primary" if index == 0 else "secondary"
+        links.append(
+            f'''<a class="btn btn--{style} entry-action" href="{escape(source['url'], quote=True)}" target="_blank" rel="noopener noreferrer">{escape(source['label'])}<span aria-hidden="true">↗</span></a>'''
+        )
+    return f'<div class="{class_name}" role="group" aria-label="公开成果入口">{"".join(links)}</div>'
+
+
+def render_hero_outcome(entries: list[dict]) -> str:
+    for entry in entries:
+        website = next((source for source in entry["sources"] if source.get("url") and source["label"] == "打开网站"), None)
+        if website:
+            return f'''<a class="hero-outcome-link link" href="{escape(website['url'], quote=True)}" target="_blank" rel="noopener noreferrer">直接体验 {escape(entry['title'])} <span aria-hidden="true">↗</span></a>'''
+    return ""
+
+
 def render_hero_entries(entries: list[dict], categories: dict) -> str:
     return "\n".join(
         f'''<a class="hero-record" href="#entry-{escape(entry['id'], quote=True)}">
@@ -179,14 +200,18 @@ def render_topic_rows(categories: dict, counts: Counter) -> str:
 
 
 def render_featured(entry: dict, category_name: str) -> str:
-    return f'''<a class="featured-entry card" href="#entry-{escape(entry['id'], quote=True)}">
-      <div class="featured-copy">
-        <span class="t-label">{escape(category_name)} / {escape(entry['kind'])}</span>
-        <h3>{escape(entry['title'])}</h3>
-        <p>{escape(entry['summary'])}</p>
-      </div>
-      <div class="featured-media panel"><img class="frame__img" src="{escape(entry['cover'], quote=True)}" width="960" height="540" loading="lazy" alt=""></div>
-    </a>'''
+    cover_alt = escape(entry.get("coverAlt", ""), quote=True)
+    return f'''<article class="featured-entry card" data-entry-id="{escape(entry['id'], quote=True)}">
+      <a class="featured-main" href="#entry-{escape(entry['id'], quote=True)}">
+        <div class="featured-copy">
+          <span class="t-label">{escape(category_name)} / {escape(entry['kind'])}</span>
+          <h3>{escape(entry['title'])}</h3>
+          <p>{escape(entry['summary'])}</p>
+        </div>
+        <div class="featured-media panel"><img class="frame__img" src="{escape(entry['cover'], quote=True)}" width="960" height="540" loading="lazy" alt="{cover_alt}"></div>
+      </a>
+      {render_public_actions(entry, "entry-actions featured-actions")}
+    </article>'''
 
 
 def render_card(entry: dict, category_name: str, id_titles: dict[str, str]) -> str:
@@ -210,12 +235,19 @@ def render_card(entry: dict, category_name: str, id_titles: dict[str, str]) -> s
             for related_id in entry["related"]
         )
         related = f'<div class="related-list"><span class="related-label">关联记录</span>{links}</div>'
-    return f'''<article class="entry-card" id="entry-{entry_id}" tabindex="-1" data-category="{escape(entry['category'], quote=True)}" data-date="{escape(entry['date'], quote=True)}" data-title="{escape(entry['title'], quote=True)}" data-search="{escape(search_text, quote=True)}">
+    cover = ""
+    if entry.get("cover"):
+        cover_alt = escape(entry.get("coverAlt", ""), quote=True)
+        cover = f'<img class="entry-cover" src="{escape(entry["cover"], quote=True)}" width="960" height="540" loading="lazy" alt="{cover_alt}">'
+    has_public_outcome = any(source.get("url") for source in entry["sources"])
+    return f'''<article class="entry-card" id="entry-{entry_id}" tabindex="-1" data-category="{escape(entry['category'], quote=True)}" data-date="{escape(entry['date'], quote=True)}" data-title="{escape(entry['title'], quote=True)}" data-search="{escape(search_text, quote=True)}" data-public-outcome="{str(has_public_outcome).lower()}" data-has-cover="{str(bool(entry.get('cover'))).lower()}">
       <div class="entry-meta"><span class="entry-category">{escape(category_name)}</span><time datetime="{escape(entry['date'], quote=True)}">{escape(entry['date'])}</time></div>
+      {cover}
       <h3>{escape(entry['title'])}</h3>
       <p class="entry-summary">{escape(entry['summary'])}</p>
       <ul class="entry-tags" aria-label="标签">{tags}</ul>
       <div class="entry-kind"><span>{escape(entry['kind'])}</span><span>{escape(entry['status'])}</span></div>
+      {render_public_actions(entry)}
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts">{facts}</ul>
@@ -243,6 +275,7 @@ def render(data: dict, source_mode: str) -> str:
         "source_mode": source_mode,
         "source_scope_text": scope,
         "hero_entries": render_hero_entries(featured, categories),
+        "hero_outcome": render_hero_outcome(featured),
         "topic_rows": render_topic_rows(categories, counts),
         "featured_entries": "\n".join(render_featured(entry, categories[entry["category"]]["name"]) for entry in featured),
         "category_filters": "\n".join(

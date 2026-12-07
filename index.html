@@ -9,7 +9,7 @@
   <meta name="description" content="可搜索、可追溯的个人知识库，整理投资研究、儿童教育、视频创作、视觉设计、旅行和技术工具。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="个人知识库：项目、研究与方法">
-  <meta property="og:description" content="搜索 20 条真实记录，按六个主题浏览项目、研究与作品。">
+  <meta property="og:description" content="搜索 21 条真实记录，直接打开已公开的网站与源码，并按六个主题浏览项目、研究与作品。">
   <meta property="og:url" content="https://pierrechueng.github.io/personal-knowledge-base/">
   <meta property="og:image" content="https://pierrechueng.github.io/personal-knowledge-base/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">知识</p>
-              <a href="#library">知识目录<span>搜索全部 20 条记录</span></a>
+              <a href="#library">知识目录<span>搜索全部 21 条记录</span></a>
               <a href="#topics">六个主题<span>按资料类型找到入口</span></a>
             </div>
             <div class="menu-col span-3">
@@ -58,9 +58,9 @@
               <a href="#maintain">维护流程<span>让其他模型接着添加</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#entry-ACE-PROJECT">
-              <div class="panel"><img class="frame__img" src="assets/projects/ace-home.webp" alt="Ace 学习乐园访客首页"></div>
+              <div class="panel"><img class="frame__img" src="assets/projects/ace-offline-home.webp" alt="Ace 学习乐园公开离线版首页"></div>
               <span class="t-card">Ace 学习乐园</span>
-              <span class="t-small muted">数学、语文与英语练习</span>
+              <span class="t-small muted">公开离线版可直接体验</span>
             </a>
           </div>
         </div>
@@ -77,9 +77,9 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-title">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <p class="hero-notice">20 条记录 · 6 个主题 · 更新至 2026-12-06</p>
+        <p class="hero-notice">21 条记录 · 6 个主题 · 更新至 2026-12-07</p>
         <h1 id="hero-title">个人知识库</h1>
-        <p class="hero__lead">搜索项目、研究、视频和方法。每条记录都保留日期、事实边界与来源说明。</p>
+        <p class="hero__lead">搜索项目、研究、视频和方法；有公开成果的，可以直接打开网站或源码。</p>
         <form class="hero-search" id="hero-search-form" role="search">
           <label for="hero-search-input">搜索知识</label>
           <div class="hero-search__controls">
@@ -88,24 +88,25 @@
           </div>
           <p class="sr-only" id="hero-search-status" role="status"></p>
         </form>
+        <a class="hero-outcome-link link" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener noreferrer">直接体验 Ace 学习乐园 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="hero__window app-frame d-win" data-ui="" data-visual aria-label="知识库精选记录窗口">
         <div class="app-frame__bar d-win__bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>知识目录</strong><span>已核对资料</span></div>
         <div class="app-frame__body d-win__body">
           <div class="app-frame__side" aria-hidden="true"><span>全部记录</span><span>投资研究</span><span>儿童教育</span><span>视频创作</span><span>视觉与设计</span><span>技术工具</span></div>
           <div class="app-frame__main">
-            <div class="app-frame__heading"><span>精选记录</span><span>20 条</span></div>
-            <a class="hero-record" href="#entry-VID-20261130-PIPELINE">
+            <div class="app-frame__heading"><span>精选记录</span><span>21 条</span></div>
+            <a class="hero-record" href="#entry-ACE-PROJECT">
+          <span class="hero-record__copy"><strong>Ace 学习乐园</strong><small>儿童教育 · 项目主页</small></span>
+          <time datetime="2026-12-04">2026-12-04</time>
+        </a>
+<a class="hero-record" href="#entry-VID-20261130-PIPELINE">
           <span class="hero-record__copy"><strong>演示：一条可验证的自动视频流水线</strong><small>视频创作 · 单集成片</small></span>
           <time datetime="2026-11-30">2026-11-30</time>
         </a>
 <a class="hero-record" href="#entry-VID-20261201-TOPIC">
           <span class="hero-record__copy"><strong>一个主题如何自动变成视频</strong><small>视频创作 · 单集成片</small></span>
           <time datetime="2026-12-01">2026-12-01</time>
-        </a>
-<a class="hero-record" href="#entry-VID-20261204-ACE">
-          <span class="hero-record__copy"><strong>Ace 学习乐园视频介绍</strong><small>视频创作 · 单集成片</small></span>
-          <time datetime="2026-12-04">2026-12-04</time>
         </a>
           </div>
         </div>
@@ -117,7 +118,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="library-title">知识目录</h2>
-        <p>按主题查找，或直接搜索具体项目。共 20 条真实记录。</p>
+        <p>按主题查找，或直接搜索具体项目。共 21 条真实记录。</p>
       </div>
       <div class="catalog-tools" aria-label="目录工具">
         <div class="catalog-field">
@@ -130,22 +131,24 @@
         <button class="btn btn--secondary" id="clear-filters" type="button" hidden>清除筛选</button>
       </div>
       <div class="category-filters" role="group" aria-label="按主题筛选">
-        <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">全部 <span>20</span></button>
+        <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">全部 <span>21</span></button>
         <button class="filter-button" type="button" data-category="invest" aria-pressed="false">投资研究 <span>3</span></button>
-<button class="filter-button" type="button" data-category="ace" aria-pressed="false">儿童教育 <span>3</span></button>
+<button class="filter-button" type="button" data-category="ace" aria-pressed="false">儿童教育 <span>4</span></button>
 <button class="filter-button" type="button" data-category="video" aria-pressed="false">视频创作 <span>8</span></button>
 <button class="filter-button" type="button" data-category="visual" aria-pressed="false">视觉与设计 <span>3</span></button>
 <button class="filter-button" type="button" data-category="travel" aria-pressed="false">旅行生活 <span>1</span></button>
 <button class="filter-button" type="button" data-category="tech" aria-pressed="false">技术工具 <span>2</span></button>
       </div>
-      <div class="results-line"><p id="results-count" role="status" aria-live="polite">显示全部 20 条记录</p><span id="page-status"></span></div>
+      <div class="results-line"><p id="results-count" role="status" aria-live="polite">显示全部 21 条记录</p><span id="page-status"></span></div>
       <noscript><p class="noscript-note">当前展示完整静态目录。启用 JavaScript 后可使用搜索、筛选和分页。</p></noscript>
-      <div class="entry-grid" id="entry-grid" data-ui=""><article class="entry-card" id="entry-INV-KNOWLEDGE" tabindex="-1" data-category="invest" data-date="2026-12-02" data-title="投资分析知识库" data-search="投资分析知识库 沉淀投资研究的方法、证据规则、适用边界和历史结论，是新投资分析的先读资料。 长期知识 持续更新 投资研究 历史判断必须保留当时日期与证据。 后续复盘新建记录，不覆盖旧结论。 投资 证据 复盘 原始资料保存在个人电脑，本机路径未公开。">
+      <div class="entry-grid" id="entry-grid" data-ui=""><article class="entry-card" id="entry-INV-KNOWLEDGE" tabindex="-1" data-category="invest" data-date="2026-12-02" data-title="投资分析知识库" data-search="投资分析知识库 沉淀投资研究的方法、证据规则、适用边界和历史结论，是新投资分析的先读资料。 长期知识 持续更新 投资研究 历史判断必须保留当时日期与证据。 后续复盘新建记录，不覆盖旧结论。 投资 证据 复盘 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">投资研究</span><time datetime="2026-12-02">2026-12-02</time></div>
+
       <h3>投资分析知识库</h3>
       <p class="entry-summary">沉淀投资研究的方法、证据规则、适用边界和历史结论，是新投资分析的先读资料。</p>
       <ul class="entry-tags" aria-label="标签"><li>投资</li><li>证据</li><li>复盘</li></ul>
       <div class="entry-kind"><span>长期知识</span><span>持续更新</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>历史判断必须保留当时日期与证据。</li><li>后续复盘新建记录，不覆盖旧结论。</li></ul>
@@ -153,12 +156,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-INV-20261202-01">全球资产配置与 A 股策略录音研究</a><a class="related-link link" href="#entry-INV-WORKFLOW">投资资料的读写规则</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-INV-20261202-01" tabindex="-1" data-category="invest" data-date="2026-12-02" data-title="全球资产配置与 A 股策略录音研究" data-search="全球资产配置与 A 股策略录音研究 围绕一份资产配置录音形成的转写、外部核验和投资建议书；只代表当时信息下的研究。 历史研究 历史快照 投资研究 原始录音约 50.6 MB。 建议书、完整转写、复核清单与外部证据均保留。 不是实时买卖信号。 资产配置 A股 录音 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-INV-20261202-01" tabindex="-1" data-category="invest" data-date="2026-12-02" data-title="全球资产配置与 A 股策略录音研究" data-search="全球资产配置与 A 股策略录音研究 围绕一份资产配置录音形成的转写、外部核验和投资建议书；只代表当时信息下的研究。 历史研究 历史快照 投资研究 原始录音约 50.6 MB。 建议书、完整转写、复核清单与外部证据均保留。 不是实时买卖信号。 资产配置 A股 录音 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">投资研究</span><time datetime="2026-12-02">2026-12-02</time></div>
+
       <h3>全球资产配置与 A 股策略录音研究</h3>
       <p class="entry-summary">围绕一份资产配置录音形成的转写、外部核验和投资建议书；只代表当时信息下的研究。</p>
       <ul class="entry-tags" aria-label="标签"><li>资产配置</li><li>A股</li><li>录音</li></ul>
       <div class="entry-kind"><span>历史研究</span><span>历史快照</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>原始录音约 50.6 MB。</li><li>建议书、完整转写、复核清单与外部证据均保留。</li><li>不是实时买卖信号。</li></ul>
@@ -166,12 +171,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-INV-KNOWLEDGE">投资分析知识库</a><a class="related-link link" href="#entry-INV-WORKFLOW">投资资料的读写规则</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-INV-WORKFLOW" tabindex="-1" data-category="invest" data-date="2026-12-02" data-title="投资资料的读写规则" data-search="投资资料的读写规则 任何模型处理投资资料时，先读知识库和最新日志，再核验新资料，最后只追加新记录。 工作规则 可复用 投资研究 区分原材料观点、外部事实、分析推断与条件化建议。 不承诺收益，不自动交易，不访问券商账户。 工作流 风险 规则 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-INV-WORKFLOW" tabindex="-1" data-category="invest" data-date="2026-12-02" data-title="投资资料的读写规则" data-search="投资资料的读写规则 任何模型处理投资资料时，先读知识库和最新日志，再核验新资料，最后只追加新记录。 工作规则 可复用 投资研究 区分原材料观点、外部事实、分析推断与条件化建议。 不承诺收益，不自动交易，不访问券商账户。 工作流 风险 规则 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">投资研究</span><time datetime="2026-12-02">2026-12-02</time></div>
+
       <h3>投资资料的读写规则</h3>
       <p class="entry-summary">任何模型处理投资资料时，先读知识库和最新日志，再核验新资料，最后只追加新记录。</p>
       <ul class="entry-tags" aria-label="标签"><li>工作流</li><li>风险</li><li>规则</li></ul>
       <div class="entry-kind"><span>工作规则</span><span>可复用</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>区分原材料观点、外部事实、分析推断与条件化建议。</li><li>不承诺收益，不自动交易，不访问券商账户。</li></ul>
@@ -179,38 +186,59 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-INV-KNOWLEDGE">投资分析知识库</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-ACE-PROJECT" tabindex="-1" data-category="ace" data-date="2026-12-04" data-title="Ace 学习乐园" data-search="Ace 学习乐园 面向一、二年级的学习网站，覆盖数学、语文、英语，并按年级隔离练习进度与成绩。 项目主页 持续更新 儿童教育 包含错题本、慢题复习、限时挑战和统计。 支持账号、排行榜及本地离线版本。 Ace 学习网站 一二年级 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-ACE-PROJECT" tabindex="-1" data-category="ace" data-date="2026-12-04" data-title="Ace 学习乐园" data-search="Ace 学习乐园 面向一、二年级的学习网站，覆盖数学、语文、英语；公开入口可直接体验无需账号的离线练习。 项目主页 持续更新 儿童教育 包含错题本、慢题复习、限时挑战和统计。 完整项目支持账号、排行榜及本地离线版本。 公开入口是离线版，不包含完整项目的在线账号和排行榜服务。 Ace 学习网站 一二年级 " data-public-outcome="true" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">儿童教育</span><time datetime="2026-12-04">2026-12-04</time></div>
+      <img class="entry-cover" src="assets/projects/ace-offline-home.webp" width="960" height="540" loading="lazy" alt="Ace 学习乐园公开离线版首页，提供数学、语文和英语练习。">
       <h3>Ace 学习乐园</h3>
-      <p class="entry-summary">面向一、二年级的学习网站，覆盖数学、语文、英语，并按年级隔离练习进度与成绩。</p>
+      <p class="entry-summary">面向一、二年级的学习网站，覆盖数学、语文、英语；公开入口可直接体验无需账号的离线练习。</p>
       <ul class="entry-tags" aria-label="标签"><li>Ace</li><li>学习网站</li><li>一二年级</li></ul>
       <div class="entry-kind"><span>项目主页</span><span>持续更新</span></div>
+      <div class="entry-actions" role="group" aria-label="公开成果入口"><a class="btn btn--primary entry-action" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener noreferrer">打开网站<span aria-hidden="true">↗</span></a><a class="btn btn--secondary entry-action" href="https://github.com/Pierrechueng/ace-offline" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true">↗</span></a></div>
       <details class="entry-details">
         <summary>查看记录与来源</summary>
-        <ul class="entry-facts"><li>包含错题本、慢题复习、限时挑战和统计。</li><li>支持账号、排行榜及本地离线版本。</li></ul>
-        <div class="source-list"><p class="source-note">原始资料保存在个人电脑，本机路径未公开。</p></div>
+        <ul class="entry-facts"><li>包含错题本、慢题复习、限时挑战和统计。</li><li>完整项目支持账号、排行榜及本地离线版本。</li><li>公开入口是离线版，不包含完整项目的在线账号和排行榜服务。</li></ul>
+        <div class="source-list"><a class="source-link link" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener"><span>打开网站</span></a><a class="source-link link" href="https://github.com/Pierrechueng/ace-offline" target="_blank" rel="noopener"><span>查看源码</span></a></div>
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-ACE-OFFLINE">Ace 离线版与学习游戏</a><a class="related-link link" href="#entry-ACE-YUWEN">一年级语文教材与拼音资料</a><a class="related-link link" href="#entry-VID-20261204-ACE">Ace 学习乐园视频介绍</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-ACE-OFFLINE" tabindex="-1" data-category="ace" data-date="2026-12-04" data-title="Ace 离线版与学习游戏" data-search="Ace 离线版与学习游戏 离线版将题库、练习、错题和多个小游戏打包为浏览器可打开的页面，无需账号或网络。 功能记录 可复用 儿童教育 小游戏成绩与做题成绩分开保存。 芽芽守护者包含三科练习、关卡和难度设置。 离线版 学习游戏 错题本 ">
+<article class="entry-card" id="entry-ACE-OFFLINE" tabindex="-1" data-category="ace" data-date="2026-12-04" data-title="Ace 离线版与学习游戏" data-search="Ace 离线版与学习游戏 离线版将题库、练习、错题和多个小游戏打包为浏览器可打开的页面，无需账号或网络，可直接体验。 功能记录 可复用 儿童教育 公开页面覆盖一年级和二年级的数学、语文、英语练习。 小游戏成绩与做题成绩分开保存。 芽芽守护者包含三科练习、关卡和难度设置。 离线版 学习游戏 错题本 " data-public-outcome="true" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">儿童教育</span><time datetime="2026-12-04">2026-12-04</time></div>
+      <img class="entry-cover" src="assets/projects/ace-offline-home.webp" width="960" height="540" loading="lazy" alt="Ace 学习乐园公开离线版首页，可在访客状态下直接练习。">
       <h3>Ace 离线版与学习游戏</h3>
-      <p class="entry-summary">离线版将题库、练习、错题和多个小游戏打包为浏览器可打开的页面，无需账号或网络。</p>
+      <p class="entry-summary">离线版将题库、练习、错题和多个小游戏打包为浏览器可打开的页面，无需账号或网络，可直接体验。</p>
       <ul class="entry-tags" aria-label="标签"><li>离线版</li><li>学习游戏</li><li>错题本</li></ul>
       <div class="entry-kind"><span>功能记录</span><span>可复用</span></div>
+      <div class="entry-actions" role="group" aria-label="公开成果入口"><a class="btn btn--primary entry-action" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener noreferrer">打开网站<span aria-hidden="true">↗</span></a><a class="btn btn--secondary entry-action" href="https://github.com/Pierrechueng/ace-offline" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true">↗</span></a></div>
       <details class="entry-details">
         <summary>查看记录与来源</summary>
-        <ul class="entry-facts"><li>小游戏成绩与做题成绩分开保存。</li><li>芽芽守护者包含三科练习、关卡和难度设置。</li></ul>
-        <div class="source-list"><a class="source-link link" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener"><span>打开公开离线版</span></a><a class="source-link link" href="https://github.com/Pierrechueng/ace-offline" target="_blank" rel="noopener"><span>查看公开源代码</span></a></div>
+        <ul class="entry-facts"><li>公开页面覆盖一年级和二年级的数学、语文、英语练习。</li><li>小游戏成绩与做题成绩分开保存。</li><li>芽芽守护者包含三科练习、关卡和难度设置。</li></ul>
+        <div class="source-list"><a class="source-link link" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener"><span>打开网站</span></a><a class="source-link link" href="https://github.com/Pierrechueng/ace-offline" target="_blank" rel="noopener"><span>查看源码</span></a></div>
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-ACE-PROJECT">Ace 学习乐园</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-ACE-YUWEN" tabindex="-1" data-category="ace" data-date="2026-12-03" data-title="一年级语文教材与拼音资料" data-search="一年级语文教材与拼音资料 围绕一年级语文教材形成的页面索引、学习地图和复核记录，并保留拼音大冒险离线页面。 教材整理 已整理 儿童教育 教材资料包含 pages、study map 和 self check。 原始内容与产品功能记录保持分离。 语文 拼音 教材 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-GAME-MAZE-HUNT" tabindex="-1" data-category="ace" data-date="2026-12-05" data-title="黄色迷宫寻门" data-search="黄色迷宫寻门 单文件网页小游戏，提供 5 层越来越大的黄色迷宫，适合在手机或桌面直接游玩。 公开小游戏 公开在线 儿童教育 纯 HTML、CSS 和 JavaScript，无外部依赖。 支持方向键、WASD 和屏幕方向按钮。 踩到地刺会重开本层，找齐入口后进入下一层。 迷宫 儿童游戏 单文件 " data-public-outcome="true" data-has-cover="true">
+      <div class="entry-meta"><span class="entry-category">儿童教育</span><time datetime="2026-12-05">2026-12-05</time></div>
+      <img class="entry-cover" src="assets/projects/maze-hunt.webp" width="960" height="540" loading="lazy" alt="黄色迷宫寻门第 1 层游戏画面，包含黄色迷宫、蓝色入口和计时信息。">
+      <h3>黄色迷宫寻门</h3>
+      <p class="entry-summary">单文件网页小游戏，提供 5 层越来越大的黄色迷宫，适合在手机或桌面直接游玩。</p>
+      <ul class="entry-tags" aria-label="标签"><li>迷宫</li><li>儿童游戏</li><li>单文件</li></ul>
+      <div class="entry-kind"><span>公开小游戏</span><span>公开在线</span></div>
+      <div class="entry-actions" role="group" aria-label="公开成果入口"><a class="btn btn--primary entry-action" href="https://pierrechueng.github.io/maze-hunt/" target="_blank" rel="noopener noreferrer">打开网站<span aria-hidden="true">↗</span></a><a class="btn btn--secondary entry-action" href="https://github.com/Pierrechueng/maze-hunt" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true">↗</span></a></div>
+      <details class="entry-details">
+        <summary>查看记录与来源</summary>
+        <ul class="entry-facts"><li>纯 HTML、CSS 和 JavaScript，无外部依赖。</li><li>支持方向键、WASD 和屏幕方向按钮。</li><li>踩到地刺会重开本层，找齐入口后进入下一层。</li></ul>
+        <div class="source-list"><a class="source-link link" href="https://pierrechueng.github.io/maze-hunt/" target="_blank" rel="noopener"><span>打开网站</span></a><a class="source-link link" href="https://github.com/Pierrechueng/maze-hunt" target="_blank" rel="noopener"><span>查看源码</span></a></div>
+        <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-ACE-PROJECT">Ace 学习乐园</a></div>
+      </details>
+    </article>
+<article class="entry-card" id="entry-ACE-YUWEN" tabindex="-1" data-category="ace" data-date="2026-12-03" data-title="一年级语文教材与拼音资料" data-search="一年级语文教材与拼音资料 围绕一年级语文教材形成的页面索引、学习地图和复核记录，并保留拼音大冒险离线页面。 教材整理 已整理 儿童教育 教材资料包含 pages、study map 和 self check。 原始内容与产品功能记录保持分离。 语文 拼音 教材 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">儿童教育</span><time datetime="2026-12-03">2026-12-03</time></div>
+
       <h3>一年级语文教材与拼音资料</h3>
       <p class="entry-summary">围绕一年级语文教材形成的页面索引、学习地图和复核记录，并保留拼音大冒险离线页面。</p>
       <ul class="entry-tags" aria-label="标签"><li>语文</li><li>拼音</li><li>教材</li></ul>
       <div class="entry-kind"><span>教材整理</span><span>已整理</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>教材资料包含 pages、study map 和 self check。</li><li>原始内容与产品功能记录保持分离。</li></ul>
@@ -218,12 +246,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-ACE-PROJECT">Ace 学习乐园</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-PIPELINE" tabindex="-1" data-category="video" data-date="2026-12-04" data-title="可验证的自动视频流水线" data-search="可验证的自动视频流水线 从主题出发，串联资料证据、分镜讲稿、配音字幕、素材授权、HyperFrames 工程、渲染、QC 和发布包。 制作方法 持续更新 视频创作 每集保留独立目录、输入哈希和断点续跑状态。 默认停在发布前，正式发布需要明确授权。 自动视频 HyperFrames 工作流 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-PIPELINE" tabindex="-1" data-category="video" data-date="2026-12-04" data-title="可验证的自动视频流水线" data-search="可验证的自动视频流水线 从主题出发，串联资料证据、分镜讲稿、配音字幕、素材授权、HyperFrames 工程、渲染、QC 和发布包。 制作方法 持续更新 视频创作 每集保留独立目录、输入哈希和断点续跑状态。 默认停在发布前，正式发布需要明确授权。 自动视频 HyperFrames 工作流 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-12-04">2026-12-04</time></div>
+
       <h3>可验证的自动视频流水线</h3>
       <p class="entry-summary">从主题出发，串联资料证据、分镜讲稿、配音字幕、素材授权、HyperFrames 工程、渲染、QC 和发布包。</p>
       <ul class="entry-tags" aria-label="标签"><li>自动视频</li><li>HyperFrames</li><li>工作流</li></ul>
       <div class="entry-kind"><span>制作方法</span><span>持续更新</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>每集保留独立目录、输入哈希和断点续跑状态。</li><li>默认停在发布前，正式发布需要明确授权。</li></ul>
@@ -231,12 +261,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-STYLES">视频审美与动态风格库</a><a class="related-link link" href="#entry-VID-20261130-PIPELINE">演示：一条可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-STYLES" tabindex="-1" data-category="video" data-date="2026-12-04" data-title="视频审美与动态风格库" data-search="视频审美与动态风格库 集中保存纪实数据风格包和 Motion Prompt 动态参考，为后续视频选择可复用的视觉语言。 风格资料 可复用 视频创作 项目说明记录目录共 265 项。 素材来源、许可和衍生修改需要随镜头记录。 视觉风格 Motion Prompt 审美 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-STYLES" tabindex="-1" data-category="video" data-date="2026-12-04" data-title="视频审美与动态风格库" data-search="视频审美与动态风格库 集中保存纪实数据风格包和 Motion Prompt 动态参考，为后续视频选择可复用的视觉语言。 风格资料 可复用 视频创作 项目说明记录目录共 265 项。 素材来源、许可和衍生修改需要随镜头记录。 视觉风格 Motion Prompt 审美 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-12-04">2026-12-04</time></div>
+
       <h3>视频审美与动态风格库</h3>
       <p class="entry-summary">集中保存纪实数据风格包和 Motion Prompt 动态参考，为后续视频选择可复用的视觉语言。</p>
       <ul class="entry-tags" aria-label="标签"><li>视觉风格</li><li>Motion Prompt</li><li>审美</li></ul>
       <div class="entry-kind"><span>风格资料</span><span>可复用</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>项目说明记录目录共 265 项。</li><li>素材来源、许可和衍生修改需要随镜头记录。</li></ul>
@@ -244,12 +276,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-PIPELINE">可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-20261130-PIPELINE" tabindex="-1" data-category="video" data-date="2026-11-30" data-title="演示：一条可验证的自动视频流水线" data-search="演示：一条可验证的自动视频流水线 用五个原创图解镜头解释主题如何经过资料、素材和时间线变成视频。 单集成片 本地成片 视频创作 约 50.4 秒，1080×1920，30fps。 本地复核记录为 QC 通过；不代表已人工逐帧审看。 样片 原创图解 资料证据 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-20261130-PIPELINE" tabindex="-1" data-category="video" data-date="2026-11-30" data-title="演示：一条可验证的自动视频流水线" data-search="演示：一条可验证的自动视频流水线 用五个原创图解镜头解释主题如何经过资料、素材和时间线变成视频。 单集成片 本地成片 视频创作 约 50.4 秒，1080×1920，30fps。 本地复核记录为 QC 通过；不代表已人工逐帧审看。 样片 原创图解 资料证据 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-11-30">2026-11-30</time></div>
+      <img class="entry-cover" src="assets/covers/video-pipeline.webp" width="960" height="540" loading="lazy" alt="">
       <h3>演示：一条可验证的自动视频流水线</h3>
       <p class="entry-summary">用五个原创图解镜头解释主题如何经过资料、素材和时间线变成视频。</p>
       <ul class="entry-tags" aria-label="标签"><li>样片</li><li>原创图解</li><li>资料证据</li></ul>
       <div class="entry-kind"><span>单集成片</span><span>本地成片</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>约 50.4 秒，1080×1920，30fps。</li><li>本地复核记录为 QC 通过；不代表已人工逐帧审看。</li></ul>
@@ -257,12 +291,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-PIPELINE">可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-20261201-TOPIC" tabindex="-1" data-category="video" data-date="2026-12-01" data-title="一个主题如何自动变成视频" data-search="一个主题如何自动变成视频 解释只输入主题后，系统如何完成资料、素材、配音、剪辑和发布准备。 单集成片 本地成片 视频创作 约 60.8 秒，六个原创图解镜头。 记录明确标注未绑定账号、未上传、未发布。 主题出片 自动剪辑 发布准备 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-20261201-TOPIC" tabindex="-1" data-category="video" data-date="2026-12-01" data-title="一个主题如何自动变成视频" data-search="一个主题如何自动变成视频 解释只输入主题后，系统如何完成资料、素材、配音、剪辑和发布准备。 单集成片 本地成片 视频创作 约 60.8 秒，六个原创图解镜头。 记录明确标注未绑定账号、未上传、未发布。 主题出片 自动剪辑 发布准备 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-12-01">2026-12-01</time></div>
+      <img class="entry-cover" src="assets/covers/video-topic.webp" width="960" height="540" loading="lazy" alt="">
       <h3>一个主题如何自动变成视频</h3>
       <p class="entry-summary">解释只输入主题后，系统如何完成资料、素材、配音、剪辑和发布准备。</p>
       <ul class="entry-tags" aria-label="标签"><li>主题出片</li><li>自动剪辑</li><li>发布准备</li></ul>
       <div class="entry-kind"><span>单集成片</span><span>本地成片</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>约 60.8 秒，六个原创图解镜头。</li><li>记录明确标注未绑定账号、未上传、未发布。</li></ul>
@@ -270,12 +306,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-PIPELINE">可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-20261201-WORLDCUP" tabindex="-1" data-category="video" data-date="2026-12-01" data-title="世界杯：冠军、场地与核心规则" data-search="世界杯：冠军、场地与核心规则 用六个镜头整理男子足球世界杯的冠军、决赛场地和核心规则，资料观点保留原始日期。 单集成片 历史内容 视频创作 约 27.6 秒，1080×1920，30fps。 赛事内容有时效性，复用前需要重新核对。 世界杯 足球规则 资料核验 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-20261201-WORLDCUP" tabindex="-1" data-category="video" data-date="2026-12-01" data-title="世界杯：冠军、场地与核心规则" data-search="世界杯：冠军、场地与核心规则 用六个镜头整理男子足球世界杯的冠军、决赛场地和核心规则，资料观点保留原始日期。 单集成片 历史内容 视频创作 约 27.6 秒，1080×1920，30fps。 赛事内容有时效性，复用前需要重新核对。 世界杯 足球规则 资料核验 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-12-01">2026-12-01</time></div>
+      <img class="entry-cover" src="assets/covers/video-worldcup.webp" width="960" height="540" loading="lazy" alt="">
       <h3>世界杯：冠军、场地与核心规则</h3>
       <p class="entry-summary">用六个镜头整理男子足球世界杯的冠军、决赛场地和核心规则，资料观点保留原始日期。</p>
       <ul class="entry-tags" aria-label="标签"><li>世界杯</li><li>足球规则</li><li>资料核验</li></ul>
       <div class="entry-kind"><span>单集成片</span><span>历史内容</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>约 27.6 秒，1080×1920，30fps。</li><li>赛事内容有时效性，复用前需要重新核对。</li></ul>
@@ -283,12 +321,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-PIPELINE">可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-20261203-PLAY" tabindex="-1" data-category="video" data-date="2026-12-03" data-title="小朋友玩游戏的意义" data-search="小朋友玩游戏的意义 从解决问题、再次尝试、内容选择和时间边界解释游戏对儿童的意义。 单集成片 本地成片 视频创作 约 15 秒，五个原创图解镜头。 未使用真实儿童肖像、外部游戏截图或外部音乐。 儿童 游戏 原创动画 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-20261203-PLAY" tabindex="-1" data-category="video" data-date="2026-12-03" data-title="小朋友玩游戏的意义" data-search="小朋友玩游戏的意义 从解决问题、再次尝试、内容选择和时间边界解释游戏对儿童的意义。 单集成片 本地成片 视频创作 约 15 秒，五个原创图解镜头。 未使用真实儿童肖像、外部游戏截图或外部音乐。 儿童 游戏 原创动画 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-12-03">2026-12-03</time></div>
+      <img class="entry-cover" src="assets/covers/video-play.webp" width="960" height="540" loading="lazy" alt="">
       <h3>小朋友玩游戏的意义</h3>
       <p class="entry-summary">从解决问题、再次尝试、内容选择和时间边界解释游戏对儿童的意义。</p>
       <ul class="entry-tags" aria-label="标签"><li>儿童</li><li>游戏</li><li>原创动画</li></ul>
       <div class="entry-kind"><span>单集成片</span><span>本地成片</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>约 15 秒，五个原创图解镜头。</li><li>未使用真实儿童肖像、外部游戏截图或外部音乐。</li></ul>
@@ -296,12 +336,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-STYLES">视频审美与动态风格库</a><a class="related-link link" href="#entry-ACE-PROJECT">Ace 学习乐园</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-20261204-ACE" tabindex="-1" data-category="video" data-date="2026-12-04" data-title="Ace 学习乐园视频介绍" data-search="Ace 学习乐园视频介绍 用七个镜头介绍 Ace 的三科练习、错题复习、语音读题、统计与学习游戏。 单集成片 本地成片 视频创作 约 37.1 秒，1080×1920，30fps。 成片、封面、字幕、来源和 QC 记录均已保留。 Ace 产品介绍 学习视频 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-20261204-ACE" tabindex="-1" data-category="video" data-date="2026-12-04" data-title="Ace 学习乐园视频介绍" data-search="Ace 学习乐园视频介绍 用七个镜头介绍 Ace 的三科练习、错题复习、语音读题、统计与学习游戏。 单集成片 本地成片 视频创作 约 37.1 秒，1080×1920，30fps。 成片、封面、字幕、来源和 QC 记录均已保留。 Ace 产品介绍 学习视频 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-12-04">2026-12-04</time></div>
+      <img class="entry-cover" src="assets/covers/ace-video.webp" width="960" height="540" loading="lazy" alt="">
       <h3>Ace 学习乐园视频介绍</h3>
       <p class="entry-summary">用七个镜头介绍 Ace 的三科练习、错题复习、语音读题、统计与学习游戏。</p>
       <ul class="entry-tags" aria-label="标签"><li>Ace</li><li>产品介绍</li><li>学习视频</li></ul>
       <div class="entry-kind"><span>单集成片</span><span>本地成片</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>约 37.1 秒，1080×1920，30fps。</li><li>成片、封面、字幕、来源和 QC 记录均已保留。</li></ul>
@@ -309,12 +351,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-ACE-PROJECT">Ace 学习乐园</a><a class="related-link link" href="#entry-VID-PIPELINE">可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VID-AI-EXPERIMENT" tabindex="-1" data-category="video" data-date="2026-11-30" data-title="独立 AI 视频生成实验" data-search="独立 AI 视频生成实验 视频创作工作区保留的一段生成视频及其索引，用来记录独立生成工具的输出。 生成记录 仅作存档 视频创作 当前存在一段 MP4。 历史中的未完成任务不计作现有成片。 AI视频 生成实验 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VID-AI-EXPERIMENT" tabindex="-1" data-category="video" data-date="2026-11-30" data-title="独立 AI 视频生成实验" data-search="独立 AI 视频生成实验 视频创作工作区保留的一段生成视频及其索引，用来记录独立生成工具的输出。 生成记录 仅作存档 视频创作 当前存在一段 MP4。 历史中的未完成任务不计作现有成片。 AI视频 生成实验 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">视频创作</span><time datetime="2026-11-30">2026-11-30</time></div>
+
       <h3>独立 AI 视频生成实验</h3>
       <p class="entry-summary">视频创作工作区保留的一段生成视频及其索引，用来记录独立生成工具的输出。</p>
       <ul class="entry-tags" aria-label="标签"><li>AI视频</li><li>生成实验</li></ul>
       <div class="entry-kind"><span>生成记录</span><span>仅作存档</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>当前存在一段 MP4。</li><li>历史中的未完成任务不计作现有成片。</li></ul>
@@ -322,12 +366,14 @@
 
       </details>
     </article>
-<article class="entry-card" id="entry-VIS-FREEDOM-BOOT" tabindex="-1" data-category="visual" data-date="2026-11-24" data-title="Freedom Boot 启动动画" data-search="Freedom Boot 启动动画 自由高达风格的程序化启动画面，使用黑场、点火、自检、展开和定版组成八秒循环。 程序动画 可复用 视觉与设计 1920×1080，30fps，240 帧。 渲染逻辑与成片均保留，零外部版权画面素材。 高达 启动动画 循环 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VIS-FREEDOM-BOOT" tabindex="-1" data-category="visual" data-date="2026-11-24" data-title="Freedom Boot 启动动画" data-search="Freedom Boot 启动动画 自由高达风格的程序化启动画面，使用黑场、点火、自检、展开和定版组成八秒循环。 程序动画 可复用 视觉与设计 1920×1080，30fps，240 帧。 渲染逻辑与成片均保留，零外部版权画面素材。 高达 启动动画 循环 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">视觉与设计</span><time datetime="2026-11-24">2026-11-24</time></div>
+      <img class="entry-cover" src="assets/covers/freedom-boot.webp" width="960" height="540" loading="lazy" alt="">
       <h3>Freedom Boot 启动动画</h3>
       <p class="entry-summary">自由高达风格的程序化启动画面，使用黑场、点火、自检、展开和定版组成八秒循环。</p>
       <ul class="entry-tags" aria-label="标签"><li>高达</li><li>启动动画</li><li>循环</li></ul>
       <div class="entry-kind"><span>程序动画</span><span>可复用</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>1920×1080，30fps，240 帧。</li><li>渲染逻辑与成片均保留，零外部版权画面素材。</li></ul>
@@ -335,12 +381,14 @@
 
       </details>
     </article>
-<article class="entry-card" id="entry-VIS-GUNDAM-WALLPAPERS" tabindex="-1" data-category="visual" data-date="2026-11-09" data-title="高达壁纸候选与授权状态" data-search="高达壁纸候选与授权状态 六张 4K 高达壁纸候选及来源、尺寸和文件校验记录；网页不复制这些授权未确认的图片。 素材清单 授权待确认 视觉与设计 本地记录为六张 3840×2160 JPEG。 公开下载不等于取得再分发许可。 高达 壁纸 授权 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VIS-GUNDAM-WALLPAPERS" tabindex="-1" data-category="visual" data-date="2026-11-09" data-title="高达壁纸候选与授权状态" data-search="高达壁纸候选与授权状态 六张 4K 高达壁纸候选及来源、尺寸和文件校验记录；网页不复制这些授权未确认的图片。 素材清单 授权待确认 视觉与设计 本地记录为六张 3840×2160 JPEG。 公开下载不等于取得再分发许可。 高达 壁纸 授权 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">视觉与设计</span><time datetime="2026-11-09">2026-11-09</time></div>
+
       <h3>高达壁纸候选与授权状态</h3>
       <p class="entry-summary">六张 4K 高达壁纸候选及来源、尺寸和文件校验记录；网页不复制这些授权未确认的图片。</p>
       <ul class="entry-tags" aria-label="标签"><li>高达</li><li>壁纸</li><li>授权</li></ul>
       <div class="entry-kind"><span>素材清单</span><span>授权待确认</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>本地记录为六张 3840×2160 JPEG。</li><li>公开下载不等于取得再分发许可。</li></ul>
@@ -348,12 +396,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VIS-FREEDOM-BOOT">Freedom Boot 启动动画</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-VIS-CAT-SOFA" tabindex="-1" data-category="visual" data-date="2026-11-24" data-title="猫咪沙发 HyperFrames 实验" data-search="猫咪沙发 HyperFrames 实验 包含猫咪沙发图片、HTML 时间线和 HyperFrames 快照的小型视觉工程。 视觉实验 可复用 视觉与设计 保留可编辑工程和本地图片。 本条只登记工程用途，不额外推断画面内容。 HyperFrames 图片动画 实验 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-VIS-CAT-SOFA" tabindex="-1" data-category="visual" data-date="2026-11-24" data-title="猫咪沙发 HyperFrames 实验" data-search="猫咪沙发 HyperFrames 实验 包含猫咪沙发图片、HTML 时间线和 HyperFrames 快照的小型视觉工程。 视觉实验 可复用 视觉与设计 保留可编辑工程和本地图片。 本条只登记工程用途，不额外推断画面内容。 HyperFrames 图片动画 实验 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">视觉与设计</span><time datetime="2026-11-24">2026-11-24</time></div>
+
       <h3>猫咪沙发 HyperFrames 实验</h3>
       <p class="entry-summary">包含猫咪沙发图片、HTML 时间线和 HyperFrames 快照的小型视觉工程。</p>
       <ul class="entry-tags" aria-label="标签"><li>HyperFrames</li><li>图片动画</li><li>实验</li></ul>
       <div class="entry-kind"><span>视觉实验</span><span>可复用</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>保留可编辑工程和本地图片。</li><li>本条只登记工程用途，不额外推断画面内容。</li></ul>
@@ -361,12 +411,14 @@
         <div class="related-list"><span class="related-label">关联记录</span><a class="related-link link" href="#entry-VID-PIPELINE">可验证的自动视频流水线</a></div>
       </details>
     </article>
-<article class="entry-card" id="entry-TRIP-CAN-SYD" tabindex="-1" data-category="travel" data-date="2026-11-13" data-title="广州至悉尼机票看板" data-search="广州至悉尼机票看板 整理含行李口径的往返机票比价页面，并保留数据抓取与看板生成工具。 数据工具 历史价格 旅行生活 价格属于抓取时的快照。 行李费用含估算，实际购票需重新核对航司或平台。 机票 悉尼 数据看板 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-TRIP-CAN-SYD" tabindex="-1" data-category="travel" data-date="2026-11-13" data-title="广州至悉尼机票看板" data-search="广州至悉尼机票看板 整理含行李口径的往返机票比价页面，并保留数据抓取与看板生成工具。 数据工具 历史价格 旅行生活 价格属于抓取时的快照。 行李费用含估算，实际购票需重新核对航司或平台。 机票 悉尼 数据看板 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">旅行生活</span><time datetime="2026-11-13">2026-11-13</time></div>
+
       <h3>广州至悉尼机票看板</h3>
       <p class="entry-summary">整理含行李口径的往返机票比价页面，并保留数据抓取与看板生成工具。</p>
       <ul class="entry-tags" aria-label="标签"><li>机票</li><li>悉尼</li><li>数据看板</li></ul>
       <div class="entry-kind"><span>数据工具</span><span>历史价格</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>价格属于抓取时的快照。</li><li>行李费用含估算，实际购票需重新核对航司或平台。</li></ul>
@@ -374,12 +426,14 @@
 
       </details>
     </article>
-<article class="entry-card" id="entry-TECH-ABYSSAL" tabindex="-1" data-category="tech" data-date="2026-11-30" data-title="深海蓝图 DSH 外观插件" data-search="深海蓝图 DSH 外观插件 为 DSH 新会话首页设计的深浅色主题与原创海底背景，禁用插件即可恢复默认外观。 插件项目 可复用 技术工具 背景为原创 1920×1080 WebP。 不依赖外部图片或网络请求。 DSH 插件 界面主题 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-TECH-ABYSSAL" tabindex="-1" data-category="tech" data-date="2026-11-30" data-title="深海蓝图 DSH 外观插件" data-search="深海蓝图 DSH 外观插件 为 DSH 新会话首页设计的深浅色主题与原创海底背景，禁用插件即可恢复默认外观。 插件项目 可复用 技术工具 背景为原创 1920×1080 WebP。 不依赖外部图片或网络请求。 DSH 插件 界面主题 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="true">
       <div class="entry-meta"><span class="entry-category">技术工具</span><time datetime="2026-11-30">2026-11-30</time></div>
+      <img class="entry-cover" src="assets/covers/abyssal-blueprint.webp" width="960" height="540" loading="lazy" alt="">
       <h3>深海蓝图 DSH 外观插件</h3>
       <p class="entry-summary">为 DSH 新会话首页设计的深浅色主题与原创海底背景，禁用插件即可恢复默认外观。</p>
       <ul class="entry-tags" aria-label="标签"><li>DSH</li><li>插件</li><li>界面主题</li></ul>
       <div class="entry-kind"><span>插件项目</span><span>可复用</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>背景为原创 1920×1080 WebP。</li><li>不依赖外部图片或网络请求。</li></ul>
@@ -387,12 +441,14 @@
 
       </details>
     </article>
-<article class="entry-card" id="entry-TECH-AUTOLOOP" tabindex="-1" data-category="tech" data-date="2026-12-02" data-title="Agent 自动化中台资料位置" data-search="Agent 自动化中台资料位置 自动化中台已有应用、规则、数据库、日志和 worker 记录；知识库只登记位置，不复制配置或密钥。 系统登记 敏感内容隔离 技术工具 可用于以后研究自动分拣和复核提醒。 任何自动发布或定时任务都需要另行明确授权。 Agent 自动化 隐私边界 原始资料保存在个人电脑，本机路径未公开。">
+<article class="entry-card" id="entry-TECH-AUTOLOOP" tabindex="-1" data-category="tech" data-date="2026-12-02" data-title="Agent 自动化中台资料位置" data-search="Agent 自动化中台资料位置 自动化中台已有应用、规则、数据库、日志和 worker 记录；知识库只登记位置，不复制配置或密钥。 系统登记 敏感内容隔离 技术工具 可用于以后研究自动分拣和复核提醒。 任何自动发布或定时任务都需要另行明确授权。 Agent 自动化 隐私边界 原始资料保存在个人电脑，本机路径未公开。" data-public-outcome="false" data-has-cover="false">
       <div class="entry-meta"><span class="entry-category">技术工具</span><time datetime="2026-12-02">2026-12-02</time></div>
+
       <h3>Agent 自动化中台资料位置</h3>
       <p class="entry-summary">自动化中台已有应用、规则、数据库、日志和 worker 记录；知识库只登记位置，不复制配置或密钥。</p>
       <ul class="entry-tags" aria-label="标签"><li>Agent</li><li>自动化</li><li>隐私边界</li></ul>
       <div class="entry-kind"><span>系统登记</span><span>敏感内容隔离</span></div>
+
       <details class="entry-details">
         <summary>查看记录与来源</summary>
         <ul class="entry-facts"><li>可用于以后研究自动分拣和复核提醒。</li><li>任何自动发布或定时任务都需要另行明确授权。</li></ul>
@@ -421,7 +477,7 @@
 <a class="topic-row" href="#library" data-topic-link="ace">
           <span class="topic-row__name">儿童教育</span>
           <span class="topic-row__description">Ace 学习乐园、题库、教材与游戏设计。</span>
-          <span class="topic-row__count">3 条</span>
+          <span class="topic-row__count">4 条</span>
         </a>
 <a class="topic-row" href="#library" data-topic-link="video">
           <span class="topic-row__name">视频创作</span>
@@ -443,38 +499,47 @@
           <span class="topic-row__description">DSH 插件、自动化与可复用工具。</span>
           <span class="topic-row__count">2 条</span>
         </a></div>
-        <figure class="frame frame--photo topic-visual span-6"><img class="frame__img" src="assets/projects/ace-home.webp" alt="Ace 学习乐园的口算练习与课外发现首页" loading="lazy"></figure>
+        <figure class="frame frame--photo topic-visual span-6"><img class="frame__img" src="assets/projects/ace-offline-home.webp" alt="Ace 学习乐园公开离线版练习首页" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <section class="section works-section" id="works" style="--hm:2" aria-labelledby="works-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="works-title">项目与成片</h2><p>打开记录，查看制作方式、规格和来源说明。所有画面均来自已核对的项目文件。</p></div>
-      <div class="featured-grid fill"><a class="featured-entry card" href="#entry-VID-20261130-PIPELINE">
-      <div class="featured-copy">
-        <span class="t-label">视频创作 / 单集成片</span>
-        <h3>演示：一条可验证的自动视频流水线</h3>
-        <p>用五个原创图解镜头解释主题如何经过资料、素材和时间线变成视频。</p>
-      </div>
-      <div class="featured-media panel"><img class="frame__img" src="assets/covers/video-pipeline.webp" width="960" height="540" loading="lazy" alt=""></div>
-    </a>
-<a class="featured-entry card" href="#entry-VID-20261201-TOPIC">
-      <div class="featured-copy">
-        <span class="t-label">视频创作 / 单集成片</span>
-        <h3>一个主题如何自动变成视频</h3>
-        <p>解释只输入主题后，系统如何完成资料、素材、配音、剪辑和发布准备。</p>
-      </div>
-      <div class="featured-media panel"><img class="frame__img" src="assets/covers/video-topic.webp" width="960" height="540" loading="lazy" alt=""></div>
-    </a>
-<a class="featured-entry card" href="#entry-VID-20261204-ACE">
-      <div class="featured-copy">
-        <span class="t-label">视频创作 / 单集成片</span>
-        <h3>Ace 学习乐园视频介绍</h3>
-        <p>用七个镜头介绍 Ace 的三科练习、错题复习、语音读题、统计与学习游戏。</p>
-      </div>
-      <div class="featured-media panel"><img class="frame__img" src="assets/covers/ace-video.webp" width="960" height="540" loading="lazy" alt=""></div>
-    </a></div>
+      <div class="section-head"><h2 id="works-title">项目与成片</h2><p>有公开入口的可直接体验；本地成片保留封面、规格和制作记录。</p></div>
+      <div class="featured-grid fill"><article class="featured-entry card" data-entry-id="ACE-PROJECT">
+      <a class="featured-main" href="#entry-ACE-PROJECT">
+        <div class="featured-copy">
+          <span class="t-label">儿童教育 / 项目主页</span>
+          <h3>Ace 学习乐园</h3>
+          <p>面向一、二年级的学习网站，覆盖数学、语文、英语；公开入口可直接体验无需账号的离线练习。</p>
+        </div>
+        <div class="featured-media panel"><img class="frame__img" src="assets/projects/ace-offline-home.webp" width="960" height="540" loading="lazy" alt="Ace 学习乐园公开离线版首页，提供数学、语文和英语练习。"></div>
+      </a>
+      <div class="entry-actions featured-actions" role="group" aria-label="公开成果入口"><a class="btn btn--primary entry-action" href="https://pierrechueng.github.io/ace-offline/" target="_blank" rel="noopener noreferrer">打开网站<span aria-hidden="true">↗</span></a><a class="btn btn--secondary entry-action" href="https://github.com/Pierrechueng/ace-offline" target="_blank" rel="noopener noreferrer">查看源码<span aria-hidden="true">↗</span></a></div>
+    </article>
+<article class="featured-entry card" data-entry-id="VID-20261130-PIPELINE">
+      <a class="featured-main" href="#entry-VID-20261130-PIPELINE">
+        <div class="featured-copy">
+          <span class="t-label">视频创作 / 单集成片</span>
+          <h3>演示：一条可验证的自动视频流水线</h3>
+          <p>用五个原创图解镜头解释主题如何经过资料、素材和时间线变成视频。</p>
+        </div>
+        <div class="featured-media panel"><img class="frame__img" src="assets/covers/video-pipeline.webp" width="960" height="540" loading="lazy" alt=""></div>
+      </a>
+
+    </article>
+<article class="featured-entry card" data-entry-id="VID-20261201-TOPIC">
+      <a class="featured-main" href="#entry-VID-20261201-TOPIC">
+        <div class="featured-copy">
+          <span class="t-label">视频创作 / 单集成片</span>
+          <h3>一个主题如何自动变成视频</h3>
+          <p>解释只输入主题后，系统如何完成资料、素材、配音、剪辑和发布准备。</p>
+        </div>
+        <div class="featured-media panel"><img class="frame__img" src="assets/covers/video-topic.webp" width="960" height="540" loading="lazy" alt=""></div>
+      </a>
+
+    </article></div>
     </div>
   </section>
 

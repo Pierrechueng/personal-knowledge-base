@@ -9,7 +9,7 @@
   <meta name="description" content="可搜索、可追溯的个人知识库，整理投资研究、儿童教育、视频创作、视觉设计、旅行和技术工具。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="个人知识库：项目、研究与方法">
-  <meta property="og:description" content="搜索 20 条真实记录，按六个主题浏览项目、研究与作品。">
+  <meta property="og:description" content="搜索 {{entry_count}} 条真实记录，直接打开已公开的网站与源码，并按六个主题浏览项目、研究与作品。">
   <meta property="og:url" content="{{public_url}}">
   <meta property="og:image" content="{{share_url}}">
   <meta name="twitter:card" content="summary_large_image">
@@ -49,7 +49,7 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">知识</p>
-              <a href="#library">知识目录<span>搜索全部 20 条记录</span></a>
+              <a href="#library">知识目录<span>搜索全部 {{entry_count}} 条记录</span></a>
               <a href="#topics">六个主题<span>按资料类型找到入口</span></a>
             </div>
             <div class="menu-col span-3">
@@ -58,9 +58,9 @@
               <a href="#maintain">维护流程<span>让其他模型接着添加</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#entry-ACE-PROJECT">
-              <div class="panel"><img class="frame__img" src="assets/projects/ace-home.webp" alt="Ace 学习乐园访客首页"></div>
+              <div class="panel"><img class="frame__img" src="assets/projects/ace-offline-home.webp" alt="Ace 学习乐园公开离线版首页"></div>
               <span class="t-card">Ace 学习乐园</span>
-              <span class="t-small muted">数学、语文与英语练习</span>
+              <span class="t-small muted">公开离线版可直接体验</span>
             </a>
           </div>
         </div>
@@ -79,7 +79,7 @@
       <div class="hero__c">
         <p class="hero-notice">{{entry_count}} 条记录 · {{category_count}} 个主题 · 更新至 {{updated}}</p>
         <h1 id="hero-title">个人知识库</h1>
-        <p class="hero__lead">搜索项目、研究、视频和方法。每条记录都保留日期、事实边界与来源说明。</p>
+        <p class="hero__lead">搜索项目、研究、视频和方法；有公开成果的，可以直接打开网站或源码。</p>
         <form class="hero-search" id="hero-search-form" role="search">
           <label for="hero-search-input">搜索知识</label>
           <div class="hero-search__controls">
@@ -88,6 +88,7 @@
           </div>
           <p class="sr-only" id="hero-search-status" role="status"></p>
         </form>
+        {{hero_outcome}}
       </div>
       <div class="hero__window app-frame d-win" data-ui="" data-visual aria-label="知识库精选记录窗口">
         <div class="app-frame__bar d-win__bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>知识目录</strong><span>已核对资料</span></div>
@@ -139,14 +140,14 @@
       <div class="section-head"><h2 id="topics-title">六个主题，共用一个索引</h2><p>从研究资料到可运行项目，每种内容都保留自己的边界。</p></div>
       <div class="grid grid--top fill topics-grid">
         <div class="topic-list span-6">{{topic_rows}}</div>
-        <figure class="frame frame--photo topic-visual span-6"><img class="frame__img" src="assets/projects/ace-home.webp" alt="Ace 学习乐园的口算练习与课外发现首页" loading="lazy"></figure>
+        <figure class="frame frame--photo topic-visual span-6"><img class="frame__img" src="assets/projects/ace-offline-home.webp" alt="Ace 学习乐园公开离线版练习首页" loading="lazy"></figure>
       </div>
     </div>
   </section>
 
   <section class="section works-section" id="works" style="--hm:2" aria-labelledby="works-title">
     <div class="wrap">
-      <div class="section-head"><h2 id="works-title">项目与成片</h2><p>打开记录，查看制作方式、规格和来源说明。所有画面均来自已核对的项目文件。</p></div>
+      <div class="section-head"><h2 id="works-title">项目与成片</h2><p>有公开入口的可直接体验；本地成片保留封面、规格和制作记录。</p></div>
       <div class="featured-grid fill">{{featured_entries}}</div>
     </div>
   </section>

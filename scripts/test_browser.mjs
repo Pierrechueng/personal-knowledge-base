@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Optional browser smoke test. Set PUPPETEER_MODULE and CHROME_PATH to local installations. */
 
-import { createReadStream, existsSync, mkdirSync, statSync } from "node:fs";
+import { createReadStream, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import http from "node:http";
 import { extname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -14,6 +14,13 @@ const required = (name) => {
 
 const puppeteer = (await import(pathToFileURL(required("PUPPETEER_MODULE")).href)).default;
 const root = resolve(".");
+const knowledge = JSON.parse(readFileSync(resolve("data/knowledge.json"), "utf8"));
+const entryCount = knowledge.entries.length;
+const lastPageCount = entryCount % 6 || 6;
+const publicEntryCount = new Set(knowledge.entries.filter((entry) => entry.sources.some((source) => source.url)).map((entry) => entry.id)).size;
+const publicSources = knowledge.entries.flatMap((entry) => entry.sources.filter((source) => source.url).map((source) => ({ entryId: entry.id, ...source })));
+const publicSourceUrls = publicSources.map((source) => source.url);
+const coveredEntryCount = knowledge.entries.filter((entry) => entry.cover).length;
 const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ttf": "font/ttf", ".md": "text/plain; charset=utf-8" };
 const server = http.createServer((request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, "http://127.0.0.1").pathname);
@@ -71,17 +78,26 @@ try {
     const style = getComputedStyle(input);
     return style.outlineStyle !== "none" && style.outlineWidth !== "0px";
   }), "search input has a visible keyboard focus ring");
-  assert(await page.$$eval(".entry-card", (cards) => cards.length === 20), "all 20 records are in static HTML");
+  assert(await page.$$eval(".entry-card", (cards, expected) => cards.length === expected, entryCount), `all ${entryCount} records are in static HTML`);
   assert(await page.$$eval(".featured-entry", (cards) => cards.length === 3), "three real covered projects are featured");
+  assert(await page.$$eval('.featured-entry[data-entry-id="ACE-PROJECT"] .featured-actions .entry-action', (links) => links.length === 2 && links[0].textContent.includes("打开网站") && links[0].href === "https://pierrechueng.github.io/ace-offline/" && links[1].textContent.includes("查看源码") && links[1].href === "https://github.com/Pierrechueng/ace-offline"), "featured selection includes a directly accessible public project");
+  assert(await page.$eval(".hero-outcome-link", (link) => link.href === "https://pierrechueng.github.io/ace-offline/" && link.target === "_blank" && link.rel.includes("noopener")), "hero exposes the verified Ace website directly");
+  assert(await page.$$eval("#entry-GAME-MAZE-HUNT .entry-actions .entry-action", (links) => links.length === 2 && links[0].href === "https://pierrechueng.github.io/maze-hunt/" && links[1].href === "https://github.com/Pierrechueng/maze-hunt"), "the public maze game exposes its verified website and repo");
+  assert(await page.$$eval("#entry-ACE-PROJECT, #entry-ACE-OFFLINE", (cards) => cards.every((card) => !card.querySelector("details").open && card.querySelectorAll(":scope > .entry-actions .entry-action").length === 2)), "Ace cards show public outcomes without expanding details");
+  assert(await page.$$eval(".entry-card", (cards, expected) => cards.filter((card) => card.dataset.publicOutcome === "true").length === expected && cards.filter((card) => card.dataset.publicOutcome === "false").every((card) => !card.querySelector(".entry-actions")), publicEntryCount), "only records with public sources show outcome actions");
+  assert(await page.$$eval(".entry-card", (cards, expected) => cards.filter((card) => card.dataset.hasCover === "true").length === expected && cards.filter((card) => card.dataset.hasCover === "true").every((card) => Boolean(card.querySelector(".entry-cover"))), coveredEntryCount), "covered records show artwork without expanding details");
   assert((await visibleCards(page)).length === 6, "first page shows six records");
   assert(await page.$eval("#pagination", (element) => !element.hidden), "pagination is available");
-  assert(await page.$$eval("#page-buttons button", (buttons) => buttons.length === 4), "20 records produce four pages");
+  assert(await page.$$eval("#page-buttons button", (buttons) => buttons.length === 4), `${entryCount} records produce four pages`);
 
   await setInput(page, "#catalog-search-input", "Ace");
   const aceResults = await visibleCards(page);
   assert(aceResults.length === 3, "Ace search returns three relevant records", JSON.stringify(aceResults));
   assert(await page.$eval("#hero-search-input", (input) => input.value === "Ace"), "search inputs stay synchronized");
 
+  await setInput(page, "#catalog-search-input", "迷宫");
+  const mazeResults = await visibleCards(page);
+  assert(mazeResults.length === 1 && mazeResults[0].id === "entry-GAME-MAZE-HUNT", "the newly added public maze is searchable");
   await setInput(page, "#catalog-search-input", "");
   await page.click('[data-category="invest"]');
   const investmentResults = await visibleCards(page);
@@ -111,26 +127,26 @@ try {
     };
   });
   await page.click("#page-buttons button:nth-child(4)");
-  assert((await visibleCards(page)).length === 2, "last page contains remaining two records");
+  assert((await visibleCards(page)).length === lastPageCount, `last page contains remaining ${lastPageCount} records`);
   assert(await page.evaluate(() => document.activeElement.getAttribute("aria-current") === "page" && document.activeElement.textContent === "4"), "pagination moves keyboard focus to the new current page");
   assert(await page.evaluate(() => window.__scrollBehaviors.length > 0 && window.__scrollBehaviors.every((behavior) => behavior === "auto")), "reduced-motion preference disables JavaScript smooth scrolling");
   await page.click("#previous-page");
   assert((await visibleCards(page)).length === 6, "previous-page control works");
   await page.click("#next-page");
-  assert((await visibleCards(page)).length === 2, "next-page control works");
+  assert((await visibleCards(page)).length === lastPageCount, "next-page control works");
 
   await page.select("#sort-select", "title");
   const titles = (await visibleCards(page)).map((card) => card.title);
   const sorted = titles.slice().sort(new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" }).compare);
   assert(JSON.stringify(titles) === JSON.stringify(sorted), "title sorting is applied to visible records");
 
-  await page.click('.featured-entry[href="#entry-VID-20261204-ACE"]');
-  const featuredState = await page.evaluate(() => ({ hidden: document.querySelector("#entry-VID-20261204-ACE").hidden, hash: location.hash, visible: [...document.querySelectorAll(".entry-card:not([hidden])")].map((card) => card.id), active: document.querySelector(".filter-button.is-active")?.dataset.category }));
-  assert(await page.$eval("#entry-VID-20261204-ACE", (element) => !element.hidden), "featured link reveals its record within pagination", JSON.stringify(featuredState));
-  await page.click('#entry-VID-20261204-ACE summary');
-  await page.click('#entry-VID-20261204-ACE a[href="#entry-ACE-PROJECT"]');
-  assert(await page.$eval("#entry-ACE-PROJECT", (element) => !element.hidden), "cross-category related link keeps its target visible after event bubbling");
-  await page.waitForFunction(() => document.activeElement.id === "entry-ACE-PROJECT");
+  await page.click('.featured-main[href="#entry-ACE-PROJECT"]');
+  const featuredState = await page.evaluate(() => ({ hidden: document.querySelector("#entry-ACE-PROJECT").hidden, hash: location.hash, visible: [...document.querySelectorAll(".entry-card:not([hidden])")].map((card) => card.id), active: document.querySelector(".filter-button.is-active")?.dataset.category }));
+  assert(await page.$eval("#entry-ACE-PROJECT", (element) => !element.hidden), "featured link reveals its record within pagination", JSON.stringify(featuredState));
+  await page.click('#entry-ACE-PROJECT summary');
+  await page.click('#entry-ACE-PROJECT a[href="#entry-VID-20261204-ACE"]');
+  assert(await page.$eval("#entry-VID-20261204-ACE", (element) => !element.hidden), "cross-category related link keeps its target visible after event bubbling");
+  await page.waitForFunction(() => document.activeElement.id === "entry-VID-20261204-ACE");
   assert(true, "related-record navigation moves keyboard focus to the revealed record");
 
   await setInput(page, "#hero-search-input", "世界杯");
@@ -188,15 +204,16 @@ try {
   await noScript.setViewport({ width: 390, height: 844 });
   await noScript.goto(url, { waitUntil: "load" });
   const noScriptVisible = await noScript.$$eval(".entry-card", (cards) => cards.filter((card) => !card.hidden).length);
-  assert(noScriptVisible === 20, "all records remain readable without JavaScript");
+  assert(noScriptVisible === entryCount, "all records remain readable without JavaScript");
   await noScript.close();
 
   const publicPage = await browser.newPage();
   await publicPage.setViewport({ width: 1440, height: 900 });
   await publicPage.goto(`${baseUrl}index.html`, { waitUntil: "load" });
-  assert(await publicPage.$$eval(".entry-card", (cards) => cards.length === 20), "public page contains all 20 records");
+  assert(await publicPage.$$eval(".entry-card", (cards, expected) => cards.length === expected, entryCount), `public page contains all ${entryCount} records`);
   assert(await publicPage.evaluate(() => !document.documentElement.innerHTML.includes("/Users/") && !document.documentElement.innerHTML.includes("file:///")), "public HTML contains no private local paths");
-  assert(await publicPage.$$eval(".source-link", (links) => links.length === 2 && links.every((link) => link.protocol === "https:")), "public page exposes only verified HTTPS sources");
+  assert(await publicPage.$$eval(".source-link", (links, expected) => links.length === expected && links.every((link) => link.protocol === "https:"), publicSourceUrls.length), "public page exposes only verified HTTPS sources");
+  assert(await publicPage.$$eval("#entry-grid .entry-action", (links, expected) => links.length === expected && links.every((link) => link.protocol === "https:" && link.target === "_blank" && link.rel.includes("noopener")), publicSourceUrls.length), "public cards render every verified source as a direct safe action");
   await publicPage.close();
 
   const filePage = await browser.newPage();
