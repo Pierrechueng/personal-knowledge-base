@@ -30,8 +30,11 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Build public site
+      - name: Build public site and Obsidian notes
         run: python3 scripts/build.py
+
+      - name: Validate Obsidian notes and privacy boundaries
+        run: python3 scripts/test_obsidian.py
 
       - name: Prepare public deployment artifact
         run: python3 scripts/prepare_deploy.py

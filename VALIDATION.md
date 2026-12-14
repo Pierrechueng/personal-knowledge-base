@@ -1,6 +1,6 @@
 # 公开脱敏版验收记录
 
-验收日期：2026-12-07。范围包括公开静态站点、本机覆盖层、浏览器交互、公开部署产物与 Git 历史；原始项目不修改。
+静态站点验收日期：2026-12-07；Obsidian 扩展验收日期：2026-12-14。范围包括公开静态站点、Obsidian 笔记、本机覆盖层、浏览器交互、公开部署产物与 Git 历史；原始项目不修改。
 
 ## 数据与构建
 
@@ -8,10 +8,20 @@
 - 21 条记录、6 个分类；条目编号唯一，关联编号有效。
 - Ace 两条记录与黄色迷宫共登记 6 个公开来源入口，指向 4 个已验证 HTTPS 地址；其余 18 条使用空 `sources` 加 `sourceNote`。
 - GitHub 盘点到 5 个公开仓库；只将 Ace 与迷宫加入成果入口。机票看板含家庭人数和私人行程，不扩散地址；空测试仓库不是成果。
-- 本机覆盖层含 38 个原始路径，严格存在性检查通过；只合并进被忽略的 `local.html`。
+- 本机覆盖层含 38 个原始路径，严格存在性检查通过；只合并进被忽略的 `local.html` 和 `notes/local/`。
 - 公开 `index.html` 不含 `/Users/` 或 `file:///`。
 - 三个精选条目都有真实用户项目画面：Ace 公开离线版、自动视频流水线、主题出片；Ace 卡片无需展开即可打开网站和源码。
 - `node --check app.js`：通过。
+
+## Obsidian 知识库
+
+- 根目录包含可提交的 `.obsidian/` 原生配置；不依赖 Dataview 或其他社区插件。
+- 从同一公开 JSON 生成 21 篇条目笔记、6 个主题索引和 5 个导航页，另提供 2 个原生模板。
+- `python3 scripts/test_obsidian.py`：严格本机构建后 109 项检查通过，覆盖条目与分类数量、双链、封面、公开来源、核心配置、Git 隔离、手工笔记保护和生成确定性；写入型安全测试全部在临时 vault 中执行。
+- 27 篇条目及主题笔记的 YAML frontmatter 已由独立 YAML 解析器读取通过。
+- 新笔记和附件默认进入被忽略的 `notes/inbox/`；本机严格模式生成 20 条记录、38 个来源的私有索引，仅写入被忽略的 `notes/local/`。
+- 所有公开 Markdown（包括手工长文）不含本机绝对路径或 `file:///`；公开 `file` 来源与封面不得引用 Git 忽略文件；生成器拒绝覆盖无生成标记的手工同名笔记，并只清理带标记的陈旧文件。
+- 当前机器未安装 Obsidian 应用，因此未声称完成应用内界面或人工阅读验收；Markdown、YAML、链接和文件隔离均已由脚本检查。
 
 ## 浏览器自动化
 
@@ -51,7 +61,7 @@
 
 - `python3 scripts/prepare_deploy.py` 生成 `_site`，只复制明确公开文件、公开 JSON 和 `assets/`。
 - 真实 `_site` 共 43 个公开文件，隐私检查通过；未部署 kit 的演示页和检查脚本。
-- `local.html`、`data/knowledge.local.json`、`data/covers.local.json`、`_site/`、测试与设计临时目录均被 `.gitignore` 排除。
+- `local.html`、`data/knowledge.local.json`、`data/covers.local.json`、`notes/inbox/`、`notes/local/`、Obsidian 本机工作区、`_site/`、测试与设计临时目录均被 `.gitignore` 排除。
 - 封面重建脚本只读取被忽略的本机映射；公开脚本、说明和素材记录不含原始绝对路径。
 - 私钥、GitHub 令牌、AWS key、常见会话凭据模式扫描无匹配；公开条目复核不包含工资、收入、账户余额、资产净值或个人持仓金额。
 - GitHub Actions 使用 Python 标准库构建并部署 `_site`，无需 npm。

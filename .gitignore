@@ -6,6 +6,17 @@ __pycache__/
 local.html
 data/knowledge.local.json
 data/covers.local.json
+notes/inbox/
+notes/local/
+
+# Obsidian 本机界面状态、第三方插件与主题；公开核心配置仍提交
+.obsidian/workspace*.json
+.obsidian/cache/
+.obsidian/plugins/
+.obsidian/themes/
+.obsidian/community-plugins.json
+.obsidian/hotkeys.json
+.obsidian/bookmarks.json
 
 # GitHub Pages 部署产物
 _site/

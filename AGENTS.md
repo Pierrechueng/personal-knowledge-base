@@ -26,13 +26,19 @@
 
 - `data/knowledge.json`：公开的站点信息、分类和条目；不得含本机 `path`。
 - `data/knowledge.local.json`：本机私有覆盖层，只通过 `entrySources` 按条目 id 保存绝对 `path`，已被忽略。
-- `notes/`：适合跨设备同步和公开的长文；引用时使用 `file` 来源。
+- `notes/entries/`、`notes/categories/` 和 `notes/00` 至 `notes/04` 导航页：由公开 JSON 生成的 Obsidian 笔记，禁止直接编辑。
+- `notes/` 其他公开位置：适合跨设备同步和公开的长文；引用时使用 `file` 来源。
+- `notes/inbox/`：本机私有草稿与附件，已被忽略；新笔记默认先进入这里。
+- `notes/local/`：本机私有来源索引，已被忽略，不得复制到公开笔记。
+- `.obsidian/`：原生 Obsidian 公共配置；工作区、缓存、第三方插件和主题不提交。
 - `assets/covers/`：已确认可公开的精选封面及来源类型记录。
 - `assets/projects/`：已脱敏的项目截图及记录。
 - `templates/`：静态页面模板。
 - `styles.css`：页面样式与客户变量；`assets/` 保存所选 design-taste 模块。
 - `app.js`：搜索、筛选、排序、分页和关联记录跳转。
-- `scripts/build.py`：公开数据校验和静态页面生成，以及可选本机严格校验。
+- `scripts/build.py`：公开数据校验、静态页面和 Obsidian 笔记生成，以及可选本机严格校验。
+- `scripts/build_obsidian.py`：从公开 JSON 生成双链笔记；本机模式另外生成被忽略的来源索引。
+- `scripts/test_obsidian.py`：检查 Obsidian 条目、链接、封面、配置、隐私隔离和生成确定性。
 - `scripts/prepare_deploy.py`：整理并检查 `_site` 公开部署产物。
 - `scripts/prepare_covers.py`：从被忽略的本机映射重建封面，不是添加知识的必跑步骤。
 - `local.html`、`data/covers.local.json`、`_site/`：本机文件或产物，不得提交。
@@ -52,19 +58,25 @@
 
 ### 命令
 
-默认命令只校验公开数据并生成公开 `index.html`：
+默认命令校验公开数据，并同时生成公开 `index.html` 与 Obsidian 公开笔记：
 
 ```bash
 python3 scripts/build.py
 ```
 
-本机严格模式另外生成被忽略的 `local.html`，合并 `entrySources` 并严格检查所有本机路径：
+本机严格模式另外生成被忽略的 `local.html` 和 `notes/local/00-本机来源.md`，合并 `entrySources` 并严格检查所有本机路径：
 
 ```bash
 python3 scripts/build.py --check-local
 ```
 
 严格模式要求本机覆盖层存在、条目 id 有效、所有本机路径存在。缺文件或路径错误必须修复，不能描述为已通过。公开页面不得以本机路径暂时缺失为由跳过脱敏要求。
+
+生成后运行以下检查；生成的 Obsidian 条目、主题和导航页不得手工修改：
+
+```bash
+python3 scripts/test_obsidian.py
+```
 
 ## 5. 条目字段
 
@@ -96,8 +108,8 @@ python3 scripts/build.py --check-local
 { "label": "阅读完整笔记", "file": "notes/example.md" }
 ```
 
-- 路径相对于知识库根目录，文件必须随公开仓库保存。
-- 构建时检查存在性和路径安全；新增可公开正文优先使用这种方式。
+- 路径相对于知识库根目录，文件必须随公开仓库保存，不得指向 `notes/inbox/`、`notes/local/` 或其他 Git 忽略文件。
+- 构建时检查存在性、路径安全和忽略规则；新增可公开正文优先使用这种方式。
 
 ### `url`：公开网页来源
 
@@ -130,7 +142,7 @@ python3 scripts/build.py --check-local
 
 ### `path`：仅限本机覆盖层
 
-绝对 `path` 只允许出现在被忽略的 `data/knowledge.local.json` 的 `entrySources` 中：
+手工录入的绝对 `path` 只允许出现在被忽略的 `data/knowledge.local.json` 的 `entrySources` 中；严格构建可将其写入同样被忽略的 `notes/local/`，不得写入其他笔记：
 
 ```json
 {
@@ -168,7 +180,7 @@ python3 scripts/build.py --check-local
 
 ## 9. 页面与预览规则
 
-- 内容变更：只改 `data/knowledge.json`，必要时添加 `notes/` 或封面，然后构建。
+- 内容变更：只改 `data/knowledge.json`，必要时在 `notes/` 非生成目录添加长文或添加封面，然后构建；不得直接修改生成的 Obsidian 条目和导航页。
 - 页面结构变更：改 `templates/index.template.html`，然后构建。
 - 交互变更：改 `app.js`，验证搜索、筛选、分页、空结果、关联跳转和键盘操作。
 - 样式变更：改 `styles.css`，验证 1440、1024、768 和 390 像素宽度。
@@ -178,10 +190,11 @@ python3 scripts/build.py --check-local
 
 ## 10. 部署规则
 
-`.github/workflows/pages.yml` 在推送 `main` 或手动触发时运行公开构建、整理 `_site` 并部署，无需 npm。
+`.github/workflows/pages.yml` 在推送 `main` 或手动触发时运行公开网页与 Obsidian 构建、Obsidian 链接和隐私检查、整理 `_site` 并部署，无需 npm。
 
 ```bash
 python3 scripts/build.py
+python3 scripts/test_obsidian.py
 python3 scripts/prepare_deploy.py
 ```
 
@@ -195,8 +208,9 @@ python3 scripts/prepare_deploy.py
 
 - 公开数据通过校验，条目 id 和关联 id 有效。
 - 公开来源只使用 `file` 或 `url`；空 `sources` 具有 `sourceNote`。
-- 本机路径仅存在于本机覆盖层，严格验证状态描述准确。
-- `index.html` 已由最新公开数据重新生成；若生成 `local.html`，确认它仍被忽略。
+- 本机路径仅存在于本机覆盖层、被忽略的 `local.html` 和 `notes/local/`，严格验证状态描述准确。
+- `index.html` 和 Obsidian 公开笔记已由最新公开数据重新生成；若生成 `local.html` 或 `notes/local/`，确认它们仍被忽略。
+- `scripts/test_obsidian.py` 通过，双链、封面和公开来源均可解析。
 - 新增内容能搜索到，详情和公开来源链接可用。
 - 没有敏感信息、未授权素材或虚构事实。
 - 若修改页面，完成桌面和手机尺寸基本检查，并以 HTTP 预览完整动态效果。

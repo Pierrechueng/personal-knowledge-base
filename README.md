@@ -5,6 +5,17 @@
 - 公开站点：<https://pierrechueng.github.io/personal-knowledge-base/>
 - GitHub 仓库：<https://github.com/Pierrechueng/personal-knowledge-base>
 - 构建与部署只需要 Python 标准库，不需要 npm、数据库或后端；可选封面重建脚本需要 Pillow。
+- 同一数据源也会生成 Obsidian 笔记，使用原生双链、全文搜索、属性、模板和关系图，不依赖社区插件。
+
+## 用 Obsidian 打开
+
+1. 在 Obsidian 中选择 **Open folder as vault / 打开本地仓库**，选择本仓库根目录，而不是只选择 `notes/`；根目录包含 `.obsidian/` 配置和笔记引用的封面。
+2. 打开 `notes/00-开始这里.md`，从这里进入全部条目、主题导航、公开成果和最近更新。
+3. 使用 `Cmd/Ctrl + O` 快速切换，`Cmd/Ctrl + Shift + F` 全文搜索；关系图仅显示 `notes/`。
+4. 新建笔记和粘贴附件默认进入被 Git 忽略的 `notes/inbox/`。这是私有草稿区，不会自动公开。
+5. 本机严格构建会在被忽略的 `notes/local/` 生成原件索引；这些文件只在保存原始资料的电脑上有意义。
+
+`data/knowledge.json` 仍是唯一内容源。`notes/entries/`、`notes/categories/` 和 5 个导航页由构建脚本生成，不直接手改；手工长文放在 `notes/` 的其他位置，再从公开条目的 `file` 来源引用。`notes/templates/` 提供“公开长文”和“复盘记录”两个原生模板。
 
 ## 公开与本机内容如何分离
 
@@ -13,8 +24,8 @@
 - 公开条目的 `sources` 只能使用知识库内部的 `file` 或 HTTP(S) `url`。
 - 没有公开来源时，`sources` 可以是空数组，但必须填写 `sourceNote`，说明来源未公开的原因。
 - 本机原始文件或目录的绝对 `path` 只放在被忽略的 `data/knowledge.local.json` 的 `entrySources` 中，按条目 id 合并。
-- `local.html`、`data/knowledge.local.json` 和 `data/covers.local.json` 都是本机文件，不得提交或公开。
-- 需要跨设备阅读的长文放入 `notes/`，再把对应公开来源设为 `file`。
+- `local.html`、`data/knowledge.local.json`、`data/covers.local.json`、`notes/inbox/` 和 `notes/local/` 都是本机内容，不得提交或公开。
+- 需要跨设备阅读的公开长文放入 `notes/` 的非生成目录，再把对应公开来源设为 `file`。
 
 本机覆盖层的最小结构如下；路径示例不是公开来源：
 
@@ -58,7 +69,7 @@ Ace 公开入口对应无需账号的离线版，覆盖一、二年级数学、�
 
 ## 构建与本机严格校验
 
-普通构建只校验公开数据并生成公开 `index.html`：
+普通构建校验公开数据，同时生成公开 `index.html` 和 Obsidian 公开笔记：
 
 ```bash
 python3 scripts/build.py
@@ -70,7 +81,9 @@ python3 scripts/build.py
 python3 scripts/build.py --check-local
 ```
 
-严格模式除生成公开 `index.html` 外，还读取本机覆盖层、检查每个本机绝对路径是否存在，并另外生成被忽略的 `local.html`。缺少覆盖层、引用未知条目或本机路径不存在都会使严格校验失败。公开构建不依赖这些本机文件，也不会把本机路径写入公开页面。
+严格模式除生成公开网页和公开笔记外，还读取本机覆盖层、检查每个本机绝对路径是否存在，并另外生成被忽略的 `local.html` 与 `notes/local/00-本机来源.md`。缺少覆盖层、引用未知条目或本机路径不存在都会使严格校验失败。公开构建不依赖这些本机文件，也不会把本机路径写入公开页面或公开笔记。
+
+生成后可运行 `python3 scripts/test_obsidian.py` 检查条目数量、双链、封面、公开来源、全部公开 Markdown 的隐私边界、Git 忽略规则和构建确定性。写入型安全测试只在临时 vault 中运行，不改写真实笔记。
 
 ## 添加知识或长文
 
@@ -80,19 +93,20 @@ python3 scripts/build.py --check-local
 2. 编辑 `data/knowledge.json`，追加字段完整的条目；长文放入 `notes/`。
 3. 公开来源使用 `file` 或 `url`；空 `sources` 必须补充 `sourceNote`。
 4. 私有绝对路径只写入本机 `entrySources`，不得写入公开 JSON、笔记、页面、截图或说明文档。
-5. 运行 `python3 scripts/build.py`；在原始资料所在电脑上另外运行 `--check-local`。
-6. 检查新条目可搜索、详情与公开链接可用，再提交 Pull Request。
+5. 运行 `python3 scripts/build.py` 和 `python3 scripts/test_obsidian.py`；在原始资料所在电脑上另外运行 `--check-local`。
+6. 检查新条目在网页和 Obsidian 中都可搜索、双链与公开来源可用，再提交 Pull Request。
 
 禁止提交私有路径、凭据、登录会话、私人行程、工资收入、账户余额、资产净值、具体持仓金额或成本等敏感内容。公开投资资料只保留带日期的通用方法、证据规则和不涉及个人财务状况的市场信息，不构成实时建议。
 
 ## GitHub Pages 部署
 
-`.github/workflows/pages.yml` 在推送到 `main` 或手动触发时运行：执行公开构建和 `scripts/prepare_deploy.py`，把公开产物整理到 `_site`，再发布到 GitHub Pages。
+`.github/workflows/pages.yml` 在推送到 `main` 或手动触发时运行：执行公开网页与 Obsidian 构建、`scripts/test_obsidian.py` 和 `scripts/prepare_deploy.py`，把公开网页产物整理到 `_site`，再发布到 GitHub Pages。Obsidian 源笔记保存在公开仓库，不额外部署成网页。
 
 本地如需检查同一部署产物，可运行：
 
 ```bash
 python3 scripts/build.py
+python3 scripts/test_obsidian.py
 python3 scripts/prepare_deploy.py
 ```
 
@@ -106,7 +120,14 @@ python3 scripts/prepare_deploy.py
 ├── data/knowledge.json         # 公开 canonical 内容源
 ├── data/knowledge.local.json   # 本机来源覆盖层，忽略且不公开
 ├── data/covers.local.json      # 本机封面原图映射，忽略且不公开
-├── notes/                      # 可跨设备同步的长文
+├── .obsidian/                  # 原生 Obsidian 配置，无私有工作区状态
+├── notes/
+│   ├── 00-开始这里.md           # Obsidian 首页，生成
+│   ├── entries/                # 每条知识一篇笔记，生成
+│   ├── categories/             # 六个主题索引，生成
+│   ├── templates/              # 原生笔记模板
+│   ├── inbox/                  # 私有草稿与附件，忽略
+│   └── local/                  # 本机来源索引，忽略
 ├── assets/
 │   ├── covers/                 # 已确认可公开的项目封面
 │   └── projects/               # 已脱敏的项目截图
@@ -114,7 +135,9 @@ python3 scripts/prepare_deploy.py
 ├── styles.css                   # 页面样式与客户变量
 ├── app.js
 ├── scripts/
-│   ├── build.py                # 公开构建与可选本机严格校验
+│   ├── build.py                # 网页和 Obsidian 构建及本机严格校验
+│   ├── build_obsidian.py       # Markdown、双链和私有来源索引生成器
+│   ├── test_obsidian.py        # Obsidian 结构、链接和隐私检查
 │   ├── prepare_deploy.py       # 整理并检查 _site，仅用标准库
 │   └── prepare_covers.py       # 可选封面重建，需 Pillow
 ├── .github/workflows/pages.yml # Pages 自动部署

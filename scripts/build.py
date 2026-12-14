@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Validate public knowledge data and build public index.html plus optional private local.html."""
+"""Build the public site and Obsidian notes, with optional strict local sources."""
 
 from __future__ import annotations
 
 import copy
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from datetime import date
 from html import escape
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
+
+from build_obsidian import build_vault
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "knowledge.json"
@@ -37,6 +40,34 @@ def fail(errors: list[str]) -> None:
     raise SystemExit(1)
 
 
+def repository_file_is_ignored(text: str) -> bool:
+    """Reject private/ignored public references; use Git when metadata is available."""
+    resolved = (ROOT / text).resolve()
+    if not resolved.is_relative_to(ROOT):
+        return False
+    relative = resolved.relative_to(ROOT).as_posix()
+    private_files = {"local.html", "data/knowledge.local.json", "data/covers.local.json"}
+    private_roots = (
+        "notes/inbox/", "notes/local/", "_site/", ".test-output/", "backups/",
+        ".obsidian/cache/", ".obsidian/plugins/", ".obsidian/themes/",
+    )
+    if relative in private_files or relative.startswith(private_roots):
+        return True
+    if not (ROOT / ".git").exists():
+        return False
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "-q", "--", relative],
+            cwd=ROOT,
+            check=False,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except FileNotFoundError:
+        return False
+    return result.returncode == 0
+
+
 def safe_repository_file(text: str, label: str, errors: list[str]) -> None:
     resolved = (ROOT / text).resolve()
     if (
@@ -44,6 +75,7 @@ def safe_repository_file(text: str, label: str, errors: list[str]) -> None:
         or Path(text).is_absolute()
         or not resolved.is_relative_to(ROOT)
         or not resolved.is_file()
+        or repository_file_is_ignored(text)
         or any(part in text for part in FORBIDDEN_PARTS)
     ):
         errors.append(f"{label}: expected a safe existing relative file: {text}")
@@ -300,13 +332,16 @@ def build() -> None:
     if ARGS - {"--local", "--check-local"}:
         fail([f"unknown arguments: {sorted(ARGS - {'--local', '--check-local'})}"])
     public = load_public()
+    local = load_local(public) if LOCAL_MODE else None
     PUBLIC_OUTPUT.write_text(render(public, "public"), encoding="utf-8")
+    vault = build_vault(public, local)
     print(f"Validated {len(public['entries'])} public entries across {len(public['categories'])} categories.")
     print(f"Generated index.html ({PUBLIC_OUTPUT.stat().st_size:,} bytes), with no local paths.")
-    if LOCAL_MODE:
-        local = load_local(public)
+    print(f"Generated Obsidian notes: {vault['entries']} entries, {vault['categories']} categories, {vault['dashboards']} dashboards.")
+    if local is not None:
         LOCAL_OUTPUT.write_text(render(local, "local"), encoding="utf-8")
         print(f"Generated local.html ({LOCAL_OUTPUT.stat().st_size:,} bytes), with private sources; do not commit it.")
+        print(f"Generated ignored Obsidian local-source index: {vault['local_entries']} entries, {vault['local_sources']} sources; do not commit it.")
     for warning in WARNINGS:
         print(f"WARNING: {warning}")
 
