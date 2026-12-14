@@ -199,7 +199,8 @@ def main() -> None:
     graph = json.loads((ROOT / ".obsidian" / "graph.json").read_text("utf-8"))
     templates = json.loads((ROOT / ".obsidian" / "templates.json").read_text("utf-8"))
     check("new notes and attachments default to the private inbox", app["newFileFolderPath"] == "notes/inbox" and app["attachmentFolderPath"] == "notes/inbox/attachments")
-    check("essential native Obsidian plugins are enabled", {"file-explorer", "global-search", "switcher", "graph", "backlink", "outgoing-link", "templates"} <= set(core))
+    enabled_core = {name for name, enabled in core.items() if enabled} if isinstance(core, dict) else set(core)
+    check("essential native Obsidian plugins are enabled", {"file-explorer", "global-search", "switcher", "graph", "backlink", "outgoing-link", "templates"} <= enabled_core)
     check(
         "graph and template configuration are valid",
         graph["search"] == "path:notes/"

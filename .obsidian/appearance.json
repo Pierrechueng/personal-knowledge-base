@@ -2,5 +2,6 @@
   "theme": "moonstone",
   "accentColor": "#2f6d52",
   "baseFontSize": 17,
-  "showViewHeader": true
+  "showViewHeader": true,
+  "showRibbon": true
 }
